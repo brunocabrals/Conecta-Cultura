@@ -1,0 +1,99 @@
+
+/* CONFIGURAÇÕES GERAIS */
+body {
+    background-color: #080D12;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* TÍTULOS */
+h1, h2, h3 {
+    font-family: Arial, sans-serif;
+    letter-spacing: 1px;
+    color: #FFFFFF;
+}
+
+/* SEÇÕES */
+section {
+    padding: 30px;
+}
+
+/* BANNER PRINCIPAL */
+.inicio {
+    text-align: center;
+    padding: 90px 20px;
+    background-color: #101D25;
+}
+
+.inicio h1,
+.inicio h2 {
+    color: #00D9E8;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.inicio p {
+    font-size: 18px;
+    color: #E5E5E5;
+}
+
+/* CARDS DE EVENTOS */
+.evento {
+    background-color: #101D25;
+    padding: 20px;
+    margin: 15px 0;
+    border: 1px solid #243943;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.evento:hover {
+    border-color: #00D9E8;
+    transform: translateY(-4px);
+}
+
+.evento h3 {
+    color: #00D9E8;
+}
+
+/* BOTÕES */
+.botao {
+    background-color: #00D9E8;
+    color: #080D12;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: #FFFFFF;
+    color: #080D12;
+}
+
+footer{
+    background: linear-gradient(90deg, #002727,#00b6b6, #002727);;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    .inicio {
+        padding: 55px 15px;
+    }
+
+    .inicio h1,
+    .inicio h2 {
+        font-size: 27px;
+    }
+
+    .evento {
+        margin: 10px 0;
+    }
+}
