@@ -1,0 +1,153 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conecta Cultura</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'eventos/css/style.css' %}">
+</head>
+
+<body>
+
+    {% include 'eventos/partials/navbar.html' %}
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="inicio">
+        <div class="conteudo-inicio">
+            <span class="subtitulo">CULTURA, ARTE E CONEXÃO</span>
+
+            <h1>Cultura perto de você</h1>
+
+            <p>
+                Descubra shows, oficinas, exposições e experiências culturais.
+                Encontre novas experiências e conecte-se com a cultura.
+            </p>
+
+            <a href="{% url 'eventos' %}" class="botao-principal">
+                Explorar eventos
+            </a>
+        </div>
+    </section>
+
+
+    <!-- DESTAQUES DA SEMANA -->
+    <section class="destaques">
+        <div class="container">
+
+            <div class="titulo-secao text-center">
+                <span class="etiqueta">SELEÇÃO ESPECIAL</span>
+                <h2>Destaques da semana</h2>
+                <p>
+                    Confira alguns eventos selecionados para você aproveitar.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="evento-card">
+                        <div class="evento-imagem musica">♫</div>
+
+                        <div class="evento-conteudo">
+                            <span class="evento-categoria">MÚSICA</span>
+                            <h3>Festival de Música</h3>
+                            <p>
+                                Uma experiência musical com artistas e
+                                apresentações especiais.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="evento-card">
+                        <div class="evento-imagem oficina">✦</div>
+
+                        <div class="evento-conteudo">
+                            <span class="evento-categoria">CRIATIVIDADE</span>
+                            <h3>Oficinas Criativas</h3>
+                            <p>
+                                Descubra novas habilidades e participe
+                                de atividades criativas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="evento-card">
+                        <div class="evento-imagem arte">✧</div>
+
+                        <div class="evento-conteudo">
+                            <span class="evento-categoria">ARTE E CULTURA</span>
+                            <h3>Arte e Literatura</h3>
+                            <p>
+                                Explore exposições, literatura e
+                                diferentes manifestações artísticas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="{% url 'eventos' %}" class="botao-principal">
+                    Ver todos os eventos
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- IMPACTO DO CONECTA CULTURA -->
+    <section class="secao-estatisticas">
+        <div class="container">
+
+            <div class="titulo-secao text-center">
+                <span class="etiqueta">NOSSO IMPACTO</span>
+
+                <h2>O Conecta Cultura em números</h2>
+
+                <p>
+                    Conheça o impacto da cultura e das experiências que conectam pessoas.
+                </p>
+            </div>
+
+            <div class="estatisticas">
+
+                <div class="estatistica">
+                    <span class="estatistica-icone">♫</span>
+                    <h2>+100</h2>
+                    <p>Eventos culturais</p>
+                </div>
+
+                <div class="estatistica">
+                    <span class="estatistica-icone">✦</span>
+                    <h2>+50</h2>
+                    <p>Artistas e produtores</p>
+                </div>
+
+                <div class="estatistica">
+                    <span class="estatistica-icone">♧</span>
+                    <h2>+1.000</h2>
+                    <p>Pessoas conectadas</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    {% include 'eventos/partials/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

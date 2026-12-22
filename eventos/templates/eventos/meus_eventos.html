@@ -1,0 +1,88 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meus Eventos | Conecta Cultura</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'eventos/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'eventos/css/meus_eventos.css' %}">
+</head>
+<body>
+
+    {% include 'eventos/partials/navbar.html' %}
+
+    <main class="container py-5">
+
+        <div class="mb-5">
+            <h1 class="fw-bold">Meus Eventos</h1>
+            <p class="text-muted">
+                Acompanhe suas inscrições e experiências culturais.
+            </p>
+        </div>
+
+        {% if reservas %}
+
+            <div class="row g-4">
+                {% for reserva in reservas %}
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0 rounded-4 p-3">
+
+                            <h4 class="fw-bold">
+                                {{ reserva.sessao.evento.nome }}
+                            </h4>
+
+                            <p class="mb-2">
+                                <strong>Data:</strong>
+                                {{ reserva.sessao.data|date:"d/m/Y" }}
+                            </p>
+
+                            <p class="mb-2">
+                                <strong>Horário:</strong>
+                                {{ reserva.sessao.horario|time:"H:i" }}
+                            </p>
+
+                            <p class="mb-3">
+                                <strong>Local:</strong>
+                                {{ reserva.sessao.local }}
+                            </p>
+
+                            <span class="badge bg-success">
+                                Reserva confirmada
+                            </span>
+
+                        </div>
+                    </div>
+
+                {% endfor %}
+            </div>
+
+        {% else %}
+
+            <div class="text-center py-5">
+                <h4>Você ainda não possui reservas.</h4>
+                <p class="text-muted">
+                    Explore nossos eventos e encontre sua próxima experiência!
+                </p>
+
+                <a href="{% url 'eventos' %}" class="btn btn-success">
+                    Explorar eventos
+                </a>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    {% include 'eventos/partials/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

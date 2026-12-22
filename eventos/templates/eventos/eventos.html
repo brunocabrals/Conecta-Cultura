@@ -1,0 +1,395 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore eventos | Conecta Cultura</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'eventos/css/style.css' %}">
+</head>
+
+<body>
+
+    {% include 'eventos/partials/navbar.html' %}
+
+    <!-- HERO EXPLORE -->
+    <section class="explore-hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+                    <span class="explore-tag">DESCUBRA • CONECTE-SE • VIVA</span>
+
+                    <h1>Explore o mundo da cultura.</h1>
+
+                    <p>
+                        Encontre experiências incríveis, descubra novos
+                        artistas e viva momentos que merecem ser lembrados.
+                    </p>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="explore-hero-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85"
+                            alt="Público aproveitando um festival de música">
+
+                        <div class="explore-image-label">
+                            <span>♫</span>
+                            <div>
+                                <strong>Viva novas experiências</strong>
+                                <small>A cultura acontece aqui.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CATEGORIAS -->
+    <section class="explore-categories">
+        <div class="container">
+
+            <div class="explore-section-heading">
+                <div>
+                    <span class="explore-overline">ENCONTRE SEU ESTILO</span>
+                    <h2>O que você procura?</h2>
+                </div>
+            </div>
+
+            <div class="explore-category-list">
+
+                <button class="category-filter active" data-filter="todos">
+                    Todos
+                </button>
+
+                <button class="category-filter" data-filter="musica">
+                    ♫ Música
+                </button>
+
+                <button class="category-filter" data-filter="arte">
+                    ✧ Arte
+                </button>
+
+                <button class="category-filter" data-filter="oficina">
+                    ✦ Oficinas
+                </button>
+
+                <button class="category-filter" data-filter="teatro">
+                    ◈ Teatro
+                </button>
+
+                <button class="category-filter" data-filter="festival">
+                    ♧ Festivais
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DESTAQUES -->
+    <section class="explore-featured">
+        <div class="container">
+
+            <div class="explore-section-heading">
+                <div>
+                    <span class="explore-overline">SELEÇÃO ESPECIAL</span>
+                    <h2>Eventos em destaque</h2>
+                    <p>Experiências que merecem sua atenção.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-7">
+                    <article class="featured-event featured-large">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85"
+                            alt="Festival com público e iluminação colorida">
+
+                        <div class="featured-overlay">
+                            <span class="featured-category">FESTIVAL</span>
+                            <h3>Festival de Música</h3>
+                            <p>Uma celebração de música, arte e conexão.</p>
+                            <a href="#explorar">Descobrir eventos →</a>
+                        </div>
+
+                    </article>
+                </div>
+
+                <div class="col-lg-5">
+                    <article class="featured-event featured-small">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85"
+                            alt="Exposição de obras de arte">
+
+                        <div class="featured-overlay">
+                            <span class="featured-category">ARTE</span>
+                            <h3>Exposições culturais</h3>
+                            <p>Conheça diferentes formas de expressão.</p>
+                            <a href="#explorar">Descobrir eventos →</a>
+                        </div>
+
+                    </article>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- EXPLORAR EVENTOS -->
+    <section class="explore-list" id="explorar">
+        <div class="container">
+
+            <div class="explore-section-heading">
+                <div>
+                    <span class="explore-overline">DESCUBRA ALGO NOVO</span>
+                    <h2>Explore todos os eventos</h2>
+                    <p>Encontre uma experiência que combine com você.</p>
+                </div>
+            </div>
+
+            <!-- PESQUISA -->
+            <div class="explore-search">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="eventSearch"
+                    placeholder="Pesquise por eventos, arte, música..."
+                    aria-label="Pesquisar eventos">
+            </div>
+
+            <p id="eventCount" class="event-count"></p>
+
+
+            <!-- CARDS DINÂMICOS -->
+            <div class="row g-4" id="eventGrid">
+
+                {% for evento in eventos %}
+
+                <div class="col-md-6 col-lg-4 explore-event-item"
+                     data-category="{{ evento.categoria|slugify }}"
+                     data-name="{{ evento.nome|lower }}">
+
+                    <article class="explore-event-card">
+
+                        <div class="event-photo">
+
+                            {% if evento.slug == 'festival-de-musica' %}
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=85"
+                                    alt="Show musical com público">
+
+                            {% elif evento.slug == 'exposicao-de-arte' %}
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85"
+                                    alt="Galeria de arte e exposição">
+
+                            {% elif evento.slug == 'oficina-de-pintura' %}
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85"
+                                    alt="Materiais e pinturas de arte">
+
+                            {% elif evento.slug == 'noite-de-teatro' %}
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&q=85"
+                                    alt="Palco de apresentação teatral">
+
+                            {% elif evento.slug == 'festival-cultural' %}
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85"
+                                    alt="Festival ao ar livre">
+
+                            {% elif evento.slug == 'arte-e-criatividade' %}
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85"
+                                    alt="Mesa com materiais para atividades criativas">
+
+                            {% elif evento.imagem %}
+
+                                <img src="{{ evento.imagem }}" alt="{{ evento.nome }}">
+
+                            {% else %}
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=85"
+                                    alt="{{ evento.nome }}">
+
+                            {% endif %}
+
+                            <span class="event-photo-tag">
+                                {{ evento.categoria|upper }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="event-card-content">
+
+                            <span class="event-card-category">
+                                {% if evento.destaque %}
+                                    DESTAQUE
+                                {% else %}
+                                    EVENTO CULTURAL
+                                {% endif %}
+                            </span>
+
+                            <h3>{{ evento.nome }}</h3>
+
+                            <p>{{ evento.descricao|truncatewords:15 }}</p>
+
+                            <div class="event-card-info">
+
+                               {% for sessao in evento.sessoes.all %}
+                                <div class="event-card-info">
+                                    <span>◷ {{ sessao.data|date:"d/m/Y" }}</span>
+                                    <span>⌖ {{ sessao.local }}</span>
+                                </div>
+                            {% empty %}
+                                <div class="event-card-info">
+                                    <span>◷ Programação em breve</span>
+                                    <span>⌖ Local a confirmar</span>
+                                </div>
+                            {% endfor %}
+
+                            </div>
+
+                            <a href="{% url 'detalhes_evento' evento.slug %}"
+                               class="explore-button">
+                                Saiba mais →
+                            </a>
+
+                        </div>
+
+                    </article>
+                </div>
+
+                {% empty %}
+
+                <div class="col-12 text-center">
+                    <h3>Nenhum evento disponível.</h3>
+                    <p>Cadastre novos eventos pelo painel administrativo.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="explore-empty" id="noEvents" style="display:none;">
+                <h3>Nenhum evento encontrado.</h3>
+                <p>Tente pesquisar por outra palavra ou categoria.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CHAMADA FINAL -->
+    <section class="explore-bottom">
+        <div class="container text-center">
+            <h2>A próxima experiência pode estar esperando por você.</h2>
+            <p>Continue descobrindo tudo o que a cultura tem a oferecer.</p>
+            <a href="/" class="explore-button">Voltar ao início</a>
+        </div>
+    </section>
+
+
+    {% include 'eventos/partials/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- PESQUISA E FILTROS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const searchInput = document.getElementById('eventSearch');
+            const filterButtons = document.querySelectorAll('.category-filter');
+            const eventItems = document.querySelectorAll('.explore-event-item');
+            const noEvents = document.getElementById('noEvents');
+            const eventCount = document.getElementById('eventCount');
+
+            let selectedCategory = 'todos';
+
+            function filterEvents() {
+
+                const search = searchInput.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                eventItems.forEach(function (item) {
+
+                    const name = item.dataset.name.toLowerCase();
+                    const categories = item.dataset.category.toLowerCase().split(/\s+/);
+
+                    const matchesSearch = name.includes(search);
+
+                    const matchesCategory =
+                        selectedCategory === 'todos' ||
+                        categories.includes(selectedCategory) ||
+                        (selectedCategory === 'festival' && name.includes('festival'));
+
+                    const shouldShow = matchesSearch && matchesCategory;
+
+                    item.style.display = shouldShow ? '' : 'none';
+
+                    if (shouldShow) {
+                        visibleCount++;
+                    }
+                });
+
+                noEvents.style.display = visibleCount === 0 ? 'block' : 'none';
+
+                eventCount.textContent = visibleCount +
+                    (visibleCount === 1
+                        ? ' evento encontrado'
+                        : ' eventos encontrados');
+            }
+
+            searchInput.addEventListener('input', filterEvents);
+
+            filterButtons.forEach(function (button) {
+
+                button.addEventListener('click', function () {
+
+                    filterButtons.forEach(function (btn) {
+                        btn.classList.remove('active');
+                    });
+
+                    button.classList.add('active');
+
+                    selectedCategory = button.dataset.filter;
+
+                    filterEvents();
+
+                    document.getElementById('explorar').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            filterEvents();
+
+        });
+    </script>
+
+</body>
+</html>

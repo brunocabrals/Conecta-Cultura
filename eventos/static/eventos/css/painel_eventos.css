@@ -1,0 +1,261 @@
+
+/* PAINEL DE EVENTOS */
+
+/* FUNDO */
+
+body {
+    background: #f8f7f3;
+}
+
+/* ÁREA PRINCIPAL */
+
+.painel-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 25px 90px;
+    min-height: 80vh;
+}
+
+/* CABEÇALHO */
+
+.painel-header {
+    background: #174D38;
+    padding: 42px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.painel-label {
+    display: block;
+    color: #b9d2bf;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.painel-header h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.painel-header p {
+    color: #e8d9bd;
+    margin: 0;
+}
+
+/* BOTÃO VOLTAR */
+
+.btn-voltar {
+    display: inline-block;
+    background: #e8d9bd;
+    color: #174D38;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 7px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .25s;
+}
+
+.btn-voltar:hover {
+    background: #fff;
+    color: #174D38;
+    transform: translateY(-2px);
+}
+
+/* INDICADORES */
+
+.painel-indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.indicador-card {
+    background: #fff;
+    border: 1px solid #e8dfd0;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 5px 18px rgba(23, 77, 56, .05);
+    transition: .25s;
+}
+
+.indicador-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(23, 77, 56, .09);
+}
+
+.indicador-card span {
+    display: block;
+    color: #777;
+    font-size: .95rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.indicador-card strong {
+    display: block;
+    color: #174D38;
+    font-size: 2.7rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.indicador-card small {
+    color: #999;
+    font-size: .85rem;
+}
+
+/* LISTAGEM */
+
+.painel-listagem {
+    background: #fff;
+    border: 1px solid #e8dfd0;
+    border-radius: 15px;
+    padding: 32px;
+    box-shadow: 0 5px 18px rgba(23, 77, 56, .05);
+}
+
+.listagem-header {
+    margin-bottom: 28px;
+}
+
+.listagem-header .painel-label {
+    color: #8b987f;
+}
+
+.listagem-header h2 {
+    color: #174D38;
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* TABELA */
+
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.painel-listagem table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.painel-listagem thead {
+    background: #f4f0e8;
+}
+
+.painel-listagem th {
+    color: #174D38;
+    font-size: .78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    padding: 17px 18px;
+    text-align: left;
+}
+
+.painel-listagem td {
+    color: #666;
+    padding: 20px 18px;
+    border-bottom: 1px solid #eeeae2;
+    font-size: .93rem;
+}
+
+.painel-listagem tbody tr {
+    transition: background .2s;
+}
+
+.painel-listagem tbody tr:hover {
+    background: #faf9f5;
+}
+
+.painel-listagem tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.painel-listagem .nome-evento {
+    color: #174D38;
+    font-weight: 700;
+}
+
+/* STATUS */
+
+.status-publicado,
+.status-rascunho {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: .76rem;
+    font-weight: 700;
+}
+
+.status-publicado {
+    background: #e5efe6;
+    color: #174D38;
+}
+
+.status-rascunho {
+    background: #f3e9d9;
+    color: #8a6434;
+}
+
+/* LISTA VAZIA */
+
+.sem-eventos {
+    color: #888;
+    background: #f8f7f3;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 0;
+}
+
+/* ESPAÇAMENTO ENTRE LISTAGENS */
+
+.painel-listagem + .painel-listagem {
+    margin-top: 40px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .painel-container {
+        padding: 40px 18px 60px;
+    }
+
+    .painel-header {
+        padding: 28px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .painel-header h1 {
+        font-size: 2rem;
+    }
+
+    .painel-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-listagem {
+        padding: 20px 15px;
+    }
+
+    .painel-listagem th,
+    .painel-listagem td {
+        padding: 14px 12px;
+        white-space: nowrap;
+    }
+}
