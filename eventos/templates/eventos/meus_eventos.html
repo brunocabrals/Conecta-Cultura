@@ -1,4 +1,4 @@
-
+```django
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -53,9 +53,19 @@
                                 {{ reserva.sessao.local }}
                             </p>
 
-                            <span class="badge bg-success">
+                            <span class="badge bg-success mb-3">
                                 Reserva confirmada
                             </span>
+
+                            <form method="POST" action="{% url 'cancelar_reserva' reserva.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger w-100"
+                                        onclick="return confirm('Tem certeza que deseja cancelar esta reserva?')">
+                                    Cancelar reserva
+                                </button>
+                            </form>
 
                         </div>
                     </div>
@@ -86,3 +96,4 @@
 
 </body>
 </html>
+```

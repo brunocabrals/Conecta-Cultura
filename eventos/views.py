@@ -209,6 +209,30 @@ def reservar_evento(request, sessao_id):
 
     return redirect('detalhes_evento', slug=sessao.evento.slug)
 
+@login_required
+def cancelar_reserva(request, reserva_id):
+
+    if request.method != 'POST':
+        return redirect('meus_eventos')
+
+    reserva = get_object_or_404(
+        Reserva,
+        id=reserva_id,
+        usuario=request.user,
+        ativa=True
+    )
+
+    reserva.ativa = False
+    reserva.save(update_fields=['ativa'])
+
+    messages.success(
+        request,
+        'Reserva cancelada com sucesso!',
+        extra_tags='reserva'
+    )
+
+    return redirect('meus_eventos')
+
 
 @staff_member_required
 def painel_eventos(request):
