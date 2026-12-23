@@ -1,0 +1,112 @@
+
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'eventos/css/toast.css' %}">
+
+{% for message in messages %}
+    {% if 'reserva' in message.tags %}
+        <div class="toast-data"
+             data-message="{{ message|escape }}"
+             data-type="{{ message.tags }}">
+        </div>
+    {% endif %}
+{% endfor %}
+
+<div id="toast-message" class="toast-message" role="alert" aria-live="polite">
+
+    <div class="toast-icon" id="toast-icon">✓</div>
+
+    <div class="toast-content">
+        <strong id="toast-title">Sucesso!</strong>
+        <span id="toast-text"></span>
+    </div>
+
+    <button type="button"
+            class="toast-close"
+            onclick="fecharToast()"
+            aria-label="Fechar">
+        &times;
+    </button>
+
+    <div class="toast-progress"></div>
+
+</div>
+
+<script>
+    let toastTimeout;
+
+    function mostrarToast(mensagem, tipo = 'success') {
+
+        const toast = document.getElementById('toast-message');
+        const icone = document.getElementById('toast-icon');
+        const progresso = toast.querySelector('.toast-progress');
+        const titulo = document.getElementById('toast-title');
+
+        clearTimeout(toastTimeout);
+
+        document.getElementById('toast-text').textContent = mensagem;
+
+        toast.classList.remove('toast-error', 'toast-warning');
+
+        if (tipo.includes('error')) {
+
+            toast.classList.add('toast-error');
+            icone.textContent = '!';
+            titulo.textContent = 'Não foi possível reservar';
+
+        } else if (tipo.includes('warning')) {
+
+            toast.classList.add('toast-warning');
+            icone.textContent = '!';
+            titulo.textContent = 'Atenção!';
+
+        } else {
+
+            icone.textContent = '✓';
+            titulo.textContent = 'Reserva realizada!';
+
+        }
+
+        progresso.style.transition = 'none';
+        progresso.style.width = '100%';
+
+        toast.classList.add('show');
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                progresso.style.transition = 'width 4s linear';
+                progresso.style.width = '0%';
+            });
+        });
+
+        toastTimeout = setTimeout(fecharToast, 4000);
+    }
+
+
+    function fecharToast() {
+
+        const toast = document.getElementById('toast-message');
+
+        if (!toast) return;
+
+        toast.classList.remove('show');
+
+        clearTimeout(toastTimeout);
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const mensagem = document.querySelector('.toast-data');
+
+        if (mensagem) {
+
+            mostrarToast(
+                mensagem.dataset.message,
+                mensagem.dataset.type
+            );
+
+        }
+
+    });
+</script>

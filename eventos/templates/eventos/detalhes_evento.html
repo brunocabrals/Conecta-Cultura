@@ -17,13 +17,7 @@
 
 {% include 'eventos/partials/navbar.html' %}
 
-{% if messages %}
-<div class="container mt-3">
-    {% for message in messages %}
-        <div class="alert alert-info">{{ message }}</div>
-    {% endfor %}
-</div>
-{% endif %}
+{% include 'eventos/partials/toast.html' %}
 
 <main class="detail-page">
 <div class="container">

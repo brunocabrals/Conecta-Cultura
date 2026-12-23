@@ -1,3 +1,4 @@
+
 from django.shortcuts import render, redirect
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.models import User
@@ -8,6 +9,7 @@ from .models import Evento, Sessao, Reserva
 from django.db import transaction
 from django.contrib.admin.views.decorators import staff_member_required
 from django.views.decorators.cache import never_cache
+
 
 def inicio(request):
     return render(request, 'eventos/inicio.html')
@@ -71,6 +73,8 @@ def detalhes_evento(request, slug):
         'sessoes': sessoes,
         'todos_eventos': todos_eventos,
     })
+
+
 @never_cache
 def cadastro(request):
 
@@ -92,7 +96,11 @@ def cadastro(request):
             messages.error(request, 'Esse e-mail já está cadastrado.')
             return redirect('cadastro')
 
-        usuario = User.objects.create_user(username=username, email=email, password=password)
+        usuario = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
 
         login(request, usuario)
 
@@ -100,6 +108,7 @@ def cadastro(request):
         return redirect('inicio')
 
     return render(request, 'eventos/cadastro.html')
+
 
 def sair(request):
     logout(request)
@@ -126,6 +135,7 @@ def entrar(request):
         messages.error(request, 'Usuário ou senha incorretos.')
 
     return render(request, 'eventos/login.html')
+
 
 @login_required
 def meus_eventos(request):
@@ -161,7 +171,11 @@ def reservar_evento(request, sessao_id):
         ).exists()
 
         if reserva_existente:
-            messages.warning(request, 'Você já reservou essa sessão.')
+            messages.warning(
+                request,
+                'Você já reservou essa sessão.',
+                extra_tags='reserva'
+            )
 
         else:
             quantidade = Reserva.objects.filter(
@@ -170,7 +184,11 @@ def reservar_evento(request, sessao_id):
             ).count()
 
             if quantidade >= sessao.capacidade:
-                messages.error(request, 'Não há mais vagas disponíveis.')
+                messages.error(
+                    request,
+                    'Não há mais vagas disponíveis.',
+                    extra_tags='reserva'
+                )
 
             else:
                 reserva, criada = Reserva.objects.get_or_create(
@@ -183,9 +201,14 @@ def reservar_evento(request, sessao_id):
                     reserva.ativa = True
                     reserva.save(update_fields=['ativa'])
 
-                messages.success(request, 'Reserva realizada com sucesso!')
+                messages.success(
+                    request,
+                    'Reserva realizada com sucesso!',
+                    extra_tags='reserva'
+                )
 
     return redirect('detalhes_evento', slug=sessao.evento.slug)
+
 
 @staff_member_required
 def painel_eventos(request):
@@ -209,6 +232,3 @@ def painel_eventos(request):
         'total_reservas': total_reservas,
         'reservas': reservas,
     })
-
-
-

@@ -1,0 +1,110 @@
+
+/* TOAST - CONECTA CULTURA */
+
+.toast-message {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 340px;
+    max-width: calc(100% - 30px);
+    padding: 18px;
+    background: #fff;
+    border-left: 5px solid #174D38;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(30px);
+    transition: all 0.3s ease;
+}
+
+.toast-message.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* ÍCONE */
+
+.toast-icon {
+    color: #174D38;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* CONTEÚDO */
+
+.toast-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.toast-content strong {
+    color: #174D38;
+    font-size: 15px;
+}
+
+.toast-content span {
+    color: #666;
+    font-size: 13px;
+}
+
+/* BOTÃO FECHAR */
+
+.toast-close {
+    border: none;
+    background: none;
+    color: #888;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* BARRA DE TEMPO */
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: #174D38;
+    border-radius: 0 0 0 10px;
+}
+
+/* ERRO */
+
+.toast-message.toast-error {
+    border-left-color: #c0392b;
+}
+
+.toast-error .toast-icon,
+.toast-error .toast-content strong {
+    color: #c0392b;
+}
+
+/* AVISO */
+
+.toast-message.toast-warning {
+    border-left-color: #d69b24;
+}
+
+.toast-warning .toast-icon,
+.toast-warning .toast-content strong {
+    color: #b17b12;
+}
+
+/* CELULAR */
+
+@media (max-width: 480px) {
+    .toast-message {
+        top: 15px;
+        right: 15px;
+        width: calc(100% - 30px);
+    }
+}
