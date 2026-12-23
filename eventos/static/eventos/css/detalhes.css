@@ -481,9 +481,11 @@
 /* RESPONSIVIDADE */
 
 @media (max-width: 768px) {
+
     .event-gallery {
         padding: 30px 16px 22px;
         border-radius: 15px;
+        margin-bottom: 35px;
     }
 
     .event-gallery-heading h2 {
@@ -512,6 +514,7 @@
 
     .detail-container {
         padding: 20px;
+        margin-bottom: 35px;
     }
 
     .detail-image {
@@ -522,34 +525,108 @@
         font-size: 27px;
     }
 
-    .detail-bottom {
-        flex-direction: column;
-        align-items: flex-start;
+    /* SESSÕES */
+
+    .detail-sessions {
+        margin-bottom: 25px;
     }
 
-    /* TABELA E BOTÃO NO CELULAR */
-
     .sessions-container {
-        padding: 10px;
-        overflow-x: hidden;
+        padding: 12px;
+    }
+
+    .sessions-container .table-responsive {
+        overflow-x: visible;
     }
 
     .detail-table {
+        display: block;
         width: 100%;
-        table-layout: fixed;
     }
 
-    .detail-table thead th {
-        padding: 10px 4px;
-        font-size: 11px;
-        white-space: normal;
-        overflow-wrap: break-word;
+    .detail-table thead {
+        display: none;
+    }
+
+    .detail-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .detail-table tbody tr {
+        display: block;
+        width: 100%;
+        margin-bottom: 15px;
+        padding: 12px 15px;
+        border: 1px solid #e8d9bd;
+        border-radius: 12px;
+        background: #fff;
     }
 
     .detail-table tbody td {
-        padding: 10px 4px;
-        font-size: 11px;
-        overflow-wrap: break-word;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        padding: 10px 0;
+        font-size: 14px;
+        text-align: right;
+        border-bottom: 1px solid #eee7dc;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-table tbody td:nth-child(1)::before {
+        content: "Data";
+    }
+
+    .detail-table tbody td:nth-child(2)::before {
+        content: "Horário";
+    }
+
+    .detail-table tbody td:nth-child(3)::before {
+        content: "Local";
+    }
+
+    .detail-table tbody td:nth-child(4)::before {
+        content: "Vagas";
+    }
+
+    .detail-table tbody td:nth-child(5)::before {
+        content: "Status";
+    }
+
+    .detail-table tbody td:nth-child(6)::before {
+        content: "Ação";
+    }
+
+    .detail-table tbody td::before {
+        color: #174D38;
+        font-weight: 800;
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    .detail-table tbody td:last-child {
+        border-bottom: none;
+        padding-top: 14px;
+    }
+
+    .detail-table tbody td[colspan] {
+        display: block;
+        text-align: center;
+    }
+
+    .detail-table tbody td[colspan]::before {
+        content: none;
+    }
+
+    /* BOTÃO VERDE */
+
+    .detail-table td form {
+        width: 100%;
+        max-width: 190px;
+        margin: 0;
     }
 
     .session-button {
@@ -557,15 +634,16 @@
         align-items: center;
         justify-content: center;
         width: 100%;
-        min-height: 42px;
-        padding: 8px 3px;
+        min-height: 44px;
+        padding: 10px 12px;
         background: #174D38;
         color: #fff;
         border: none;
         border-radius: 8px;
-        font-size: 11px;
+        font-size: 13px;
         font-weight: 800;
         white-space: normal;
+        text-align: center;
     }
 
     .session-button:hover,
@@ -578,146 +656,21 @@
     .session-button:disabled {
         background: #aaa;
         color: #fff;
-        border-color: #aaa;
-        box-shadow: none;
-    }
-}
-
-@media (max-width: 480px) {
-    .gallery-card {
-        flex-basis: 225px;
-        height: 325px;
     }
 
-    .gallery-image {
-        height: 100%;
-    }
-
-    .gallery-content {
-        padding: 18px;
-    }
-
-    .gallery-content h3 {
-        font-size: 19px;
-    }
-}
-
-/* AJUSTES FINAIS EXCLUSIVOS PARA MOBILE */
-
-@media (max-width: 768px) {
-
-    /* TABELA */
-
-    .sessions-container {
-        padding: 10px;
-        overflow: hidden;
-    }
-
-    .sessions-container .table-responsive {
-        overflow-x: hidden;
-    }
-
-    .detail-table {
-        width: 100%;
-        table-layout: fixed;
-    }
-
-    .detail-table th,
-    .detail-table td {
-        padding: 9px 3px;
-        font-size: 10px;
-        text-align: center;
-        vertical-align: middle;
-        overflow-wrap: anywhere;
-    }
-
-    .detail-table th {
-        white-space: normal;
-        line-height: 1.2;
-    }
-
-    .detail-table th:nth-child(1),
-    .detail-table td:nth-child(1) {
-        width: 19%;
-    }
-
-    .detail-table th:nth-child(2),
-    .detail-table td:nth-child(2) {
-        width: 13%;
-    }
-
-    .detail-table th:nth-child(3),
-    .detail-table td:nth-child(3) {
-        width: 18%;
-    }
-
-    .detail-table th:nth-child(4),
-    .detail-table td:nth-child(4) {
-        width: 10%;
-    }
-
-    .detail-table th:nth-child(5),
-    .detail-table td:nth-child(5) {
-        width: 17%;
-    }
-
-    .detail-table th:nth-child(6),
-    .detail-table td:nth-child(6) {
-        width: 23%;
-    }
-
-    /* BOTÃO VERDE */
-
-    .detail-table td form {
-        margin: 0;
-        width: 100%;
-    }
-
-    .session-button {
-        display: flex;
-        width: 100%;
-        min-width: 0;
-        min-height: 40px;
-        padding: 6px 2px;
-        align-items: center;
-        justify-content: center;
-        background: #174D38;
-        color: #fff;
-        border: none;
-        border-radius: 7px;
-        font-size: 10px;
-        font-weight: 800;
-        line-height: 1.2;
-        white-space: normal;
-        text-align: center;
-    }
-
-    .session-button:hover,
-    .session-button:active {
-        background: #23694d;
-        color: #fff;
-    }
-
-    /* ESPAÇAMENTO DAS SESSÕES */
-
-    .detail-sessions {
-        margin-bottom: 30px;
-    }
-
-    .sessions-heading {
-        margin-bottom: 16px;
-    }
-
-    /* PAINEL VERDE MAIS COMPACTO */
+    /* PAINEL FINAL */
 
     .detail-bottom {
+        flex-direction: column;
+        align-items: flex-start;
         padding: 22px 20px;
-        gap: 15px;
+        gap: 14px;
     }
 
     .detail-bottom h2 {
         font-size: 21px;
         line-height: 1.3;
+        margin-bottom: 8px;
     }
 
     .detail-bottom p {
@@ -736,14 +689,21 @@
 
 @media (max-width: 480px) {
 
-    .detail-table th,
-    .detail-table td {
-        font-size: 9px;
-        padding: 8px 2px;
+    .gallery-card {
+        flex-basis: 225px;
+        height: 325px;
     }
 
-    .session-button {
-        font-size: 9px;
+    .gallery-image {
+        height: 100%;
+    }
+
+    .gallery-content {
+        padding: 18px;
+    }
+
+    .gallery-content h3 {
+        font-size: 19px;
     }
 
     .detail-bottom {
