@@ -1,0 +1,152 @@
+[
+{
+  "model": "eventos.evento",
+  "pk": 1,
+  "fields": {
+    "nome": "Festival Cultural",
+    "slug": "festival-cultural",
+    "categoria": "Cultura",
+    "descricao": "Um encontro de arte, música e cultura.",
+    "imagem": "",
+    "destaque": true,
+    "publicado": true
+  }
+},
+{
+  "model": "eventos.evento",
+  "pk": 2,
+  "fields": {
+    "nome": "Festival de Música",
+    "slug": "festival-de-musica",
+    "categoria": "Música",
+    "descricao": "Uma experiência musical com apresentações, talentos e muita cultura.",
+    "imagem": "",
+    "destaque": true,
+    "publicado": true
+  }
+},
+{
+  "model": "eventos.evento",
+  "pk": 3,
+  "fields": {
+    "nome": "Exposição de Arte",
+    "slug": "exposicao-de-arte",
+    "categoria": "Arte",
+    "descricao": "Uma exposição dedicada à criatividade, às expressões artísticas e aos novos talentos.",
+    "imagem": "",
+    "destaque": true,
+    "publicado": true
+  }
+},
+{
+  "model": "eventos.evento",
+  "pk": 4,
+  "fields": {
+    "nome": "Oficina de Pintura",
+    "slug": "oficina-de-pintura",
+    "categoria": "Oficina",
+    "descricao": "Aprenda técnicas de pintura e desenvolva sua criatividade em uma experiência prática.",
+    "imagem": "",
+    "destaque": true,
+    "publicado": true
+  }
+},
+{
+  "model": "eventos.evento",
+  "pk": 5,
+  "fields": {
+    "nome": "Noite de Teatro",
+    "slug": "noite-de-teatro",
+    "categoria": "Teatro",
+    "descricao": "Uma noite especial dedicada à interpretação, às histórias e à arte teatral.",
+    "imagem": "",
+    "destaque": true,
+    "publicado": true
+  }
+},
+{
+  "model": "eventos.evento",
+  "pk": 6,
+  "fields": {
+    "nome": "Arte e Criatividade",
+    "slug": "arte-e-criatividade",
+    "categoria": "Arte",
+    "descricao": "Um encontro para explorar ideias, criatividade e diferentes formas de expressão.",
+    "imagem": "",
+    "destaque": true,
+    "publicado": true
+  }
+},
+{
+  "model": "eventos.sessao",
+  "pk": 1,
+  "fields": {
+    "evento": 1,
+    "data": "2026-12-25",
+    "horario": "06:00:00",
+    "local": "madureira",
+    "capacidade": 30,
+    "ativa": true
+  }
+},
+{
+  "model": "eventos.sessao",
+  "pk": 2,
+  "fields": {
+    "evento": 2,
+    "data": "2026-12-26",
+    "horario": "00:00:00",
+    "local": "Praça Cultural",
+    "capacidade": 30,
+    "ativa": true
+  }
+},
+{
+  "model": "eventos.sessao",
+  "pk": 3,
+  "fields": {
+    "evento": 3,
+    "data": "2026-12-27",
+    "horario": "12:00:00",
+    "local": "Galeria Cultural",
+    "capacidade": 30,
+    "ativa": true
+  }
+},
+{
+  "model": "eventos.sessao",
+  "pk": 4,
+  "fields": {
+    "evento": 4,
+    "data": "2026-12-28",
+    "horario": "18:00:00",
+    "local": "Ateliê Cultural",
+    "capacidade": 30,
+    "ativa": true
+  }
+},
+{
+  "model": "eventos.sessao",
+  "pk": 5,
+  "fields": {
+    "evento": 5,
+    "data": "2026-12-30",
+    "horario": "12:00:00",
+    "local": "Teatro Municipal",
+    "capacidade": 30,
+    "ativa": true
+  }
+},
+{
+  "model": "eventos.sessao",
+  "pk": 6,
+  "fields": {
+    "evento": 6,
+    "data": "2026-12-31",
+    "horario": "00:00:00",
+    "local": "Centro Cultural",
+    "capacidade": 30,
+    "ativa": true
+  }
+}
+]

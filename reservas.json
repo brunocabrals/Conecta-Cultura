@@ -1,0 +1,32 @@
+[
+{
+  "model": "eventos.reserva",
+  "pk": 1,
+  "fields": {
+    "usuario": 1,
+    "sessao": 1,
+    "criada_em": "2026-12-21T23:11:30.505Z",
+    "ativa": true
+  }
+},
+{
+  "model": "eventos.reserva",
+  "pk": 2,
+  "fields": {
+    "usuario": 2,
+    "sessao": 1,
+    "criada_em": "2026-12-21T23:12:19.120Z",
+    "ativa": true
+  }
+},
+{
+  "model": "eventos.reserva",
+  "pk": 3,
+  "fields": {
+    "usuario": 1,
+    "sessao": 5,
+    "criada_em": "2026-12-21T23:57:10.533Z",
+    "ativa": true
+  }
+}
+]
