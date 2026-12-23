@@ -173,3 +173,28 @@ main.container .btn-success:hover {
         padding: 25px !important;
     }
 }
+/* BOTÃO CANCELAR RESERVA */
+
+main.container .card form {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+main.container .card form button {
+    display: block !important;
+    width: 100%;
+    padding: 12px;
+    background: #fff;
+    color: #b83232;
+    border: 1px solid #b83232;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+main.container .card form button:hover {
+    background: #b83232;
+    color: #fff;
+}
