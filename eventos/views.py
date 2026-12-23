@@ -7,6 +7,7 @@ from django.contrib.auth.decorators import login_required
 from .models import Evento, Sessao, Reserva
 from django.db import transaction
 from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.cache import never_cache
 
 def inicio(request):
     return render(request, 'eventos/inicio.html')
@@ -70,7 +71,7 @@ def detalhes_evento(request, slug):
         'sessoes': sessoes,
         'todos_eventos': todos_eventos,
     })
-
+@never_cache
 def cadastro(request):
 
     if request.method == 'POST':
