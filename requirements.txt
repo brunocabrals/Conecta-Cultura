@@ -5,3 +5,5 @@ tzdata==2026.6
 dj-database-url
 psycopg[binary]
 Pillow==13.0.0
+cloudinary
+django-cloudinary-storage
