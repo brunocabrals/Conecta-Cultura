@@ -7,7 +7,14 @@ class Evento(models.Model):
     slug = models.SlugField(unique=True)
     categoria = models.CharField(max_length=50)
     descricao = models.TextField()
+
     imagem = models.URLField(blank=True)
+    foto = models.ImageField(
+        upload_to='eventos/',
+        blank=True,
+        null=True
+    )
+
     destaque = models.BooleanField(default=False)
     publicado = models.BooleanField(default=True)
 
