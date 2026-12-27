@@ -89,7 +89,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordPasswordValidator'},
 ]
 
 LANGUAGE_CODE = 'pt-br'
@@ -103,7 +103,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# CLOUDINARY
 CLOUDINARY_URL = os.environ.get("CLOUDINARY_CLOUD_NAME", "")
+
 cloudinary_data = urlparse(CLOUDINARY_URL)
 
 CLOUDINARY_STORAGE = {
