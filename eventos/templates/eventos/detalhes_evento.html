@@ -103,6 +103,9 @@
             <div class="col-lg-5">
                 <div class="detail-image">
 
+                    <p>Foto: {{ evento.foto }}</p>
+                    <p>Imagem: {{ evento.imagem }}</p>
+
                     {% if evento.foto %}
                         <img src="{{ evento.foto.url }}" alt="{{ evento.nome }}">
                     {% elif evento.imagem %}
