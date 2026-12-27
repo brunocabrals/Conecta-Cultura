@@ -1,5 +1,7 @@
+
 from django.db import models
 from django.conf import settings
+from django.core.validators import FileExtensionValidator
 
 
 class Evento(models.Model):
@@ -8,11 +10,26 @@ class Evento(models.Model):
     categoria = models.CharField(max_length=50)
     descricao = models.TextField()
 
+    # Imagem por URL (mantém as imagens antigas)
     imagem = models.URLField(blank=True)
+
+    # Foto enviada pelo computador
     foto = models.ImageField(
         upload_to='eventos/',
         blank=True,
         null=True
+    )
+
+    # Documento PDF opcional
+    arquivo_pdf = models.FileField(
+        upload_to='documentos/eventos/',
+        blank=True,
+        null=True,
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=['pdf']
+            )
+        ]
     )
 
     destaque = models.BooleanField(default=False)
