@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlparse
 import dj_database_url
+import cloudinary
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -56,7 +57,8 @@ TEMPLATES = [
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+                'django.contrib.messages.context_processors.request',
+                'django.contrib.auth.context_processors.messages',
             ],
         },
     },
@@ -89,7 +91,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
 LANGUAGE_CODE = 'pt-br'
@@ -103,10 +105,17 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# CLOUDINARY
+# CONFIGURAÇÃO CLOUDINARY
 CLOUDINARY_URL = os.environ.get("CLOUDINARY_CLOUD_NAME", "")
 
 cloudinary_data = urlparse(CLOUDINARY_URL)
+
+cloudinary.config(
+    cloud_name=cloudinary_data.hostname,
+    api_key=cloudinary_data.username,
+    api_secret=cloudinary_data.password,
+    secure=True
+)
 
 CLOUDINARY_STORAGE = {
     "CLOUD_NAME": cloudinary_data.hostname,
