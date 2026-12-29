@@ -1,5 +1,7 @@
 
-/* Identidade visual Conecta Cultura */
+/* =================================
+   CONECTA CULTURA - DJANGO ADMIN
+================================= */
 
 :root {
     --verde: #174D38;
@@ -12,7 +14,9 @@
     --vermelho: #B83232;
 }
 
-/* Cores gerais do Django Admin - modo claro */
+/* =================================
+   MODO CLARO
+================================= */
 
 :root,
 [data-theme="light"] {
@@ -32,7 +36,7 @@
     --header-link-color: #FFFFFF;
 
     --breadcrumbs-fg: #FFFFFF;
-    --breadcrumbs-link-fg: #E8D9BD;
+    --breadcrumbs-link-fg: #FFFFFF;
     --breadcrumbs-bg: #246849;
 
     --link-fg: #174D38;
@@ -59,14 +63,14 @@
     --delete-button-hover-bg: #912525;
 }
 
-/* Cabeçalho principal */
+/* =================================
+   CABEÇALHO
+================================= */
 
 #header {
     background: #174D38 !important;
     color: #FFFFFF !important;
 }
-
-/* Nome Conecta Cultura */
 
 #site-name,
 #site-name a {
@@ -76,7 +80,9 @@
     font-weight: 700;
 }
 
-/* Barra Início / Eventos / Adicionar evento */
+/* =================================
+   BARRA DE NAVEGAÇÃO
+================================= */
 
 div.breadcrumbs {
     background: #246849 !important;
@@ -91,29 +97,31 @@ div.breadcrumbs a:hover {
     color: #E8D9BD !important;
 }
 
-/* Botão de alternar tema */
+/* =================================
+   BOTÃO DE TEMA
+   ÍCONE ORIGINAL DO DJANGO
+================================= */
 
 #theme-toggle,
 .theme-toggle,
 button.theme-toggle,
 #header .theme-toggle {
     background-color: #174D38 !important;
-    color: #2563EB !important;
     border-color: #174D38 !important;
 }
 
-/* Ícone original de sol e lua sempre azul */
-
-#theme-toggle svg,
-.theme-toggle svg,
-button.theme-toggle svg,
-#header .theme-toggle svg {
-    color: #2563EB !important;
-    fill: currentColor !important;
-    stroke: currentColor !important;
+#theme-toggle:hover,
+.theme-toggle:hover,
+button.theme-toggle:hover,
+#header .theme-toggle:hover {
+    background-color: #174D38 !important;
 }
 
-/* Links gerais */
+/* Não alterar o SVG original do sol e da lua */
+
+/* =================================
+   LINKS
+================================= */
 
 a:link,
 a:visited {
@@ -124,7 +132,9 @@ a:hover {
     color: #7654B8;
 }
 
-/* Botões */
+/* =================================
+   BOTÕES
+================================= */
 
 .button,
 input[type="submit"],
@@ -148,17 +158,18 @@ a.button:hover {
     color: #FFFFFF !important;
 }
 
-/* Mantém o botão de tema verde */
+/* Botão de tema mantém o fundo verde */
 
+#theme-toggle,
 #theme-toggle:hover,
-.theme-toggle:hover,
-button.theme-toggle:hover,
-#header .theme-toggle:hover {
+.theme-toggle,
+.theme-toggle:hover {
     background-color: #174D38 !important;
-    color: #2563EB !important;
 }
 
-/* Botão de exclusão */
+/* =================================
+   EXCLUSÃO
+================================= */
 
 .deletelink,
 .deletelink-box a {
@@ -171,7 +182,9 @@ button.theme-toggle:hover,
     background: #912525 !important;
 }
 
-/* Campos de formulário */
+/* =================================
+   CAMPOS
+================================= */
 
 input,
 textarea,
@@ -188,7 +201,9 @@ select:focus {
     outline-color: #174D38 !important;
 }
 
-/* Tabelas e listas */
+/* =================================
+   TABELAS
+================================= */
 
 #changelist table thead th {
     background: #EFE8DA;
@@ -206,7 +221,9 @@ select:focus {
     background: #EFE8DA;
 }
 
-/* Módulos do painel */
+/* =================================
+   MÓDULOS
+================================= */
 
 .module h2,
 .module caption,
@@ -215,7 +232,9 @@ select:focus {
     color: #FFFFFF !important;
 }
 
-/* Barra lateral */
+/* =================================
+   BARRA LATERAL
+================================= */
 
 #nav-sidebar {
     background: #F8F7F3;
@@ -225,50 +244,136 @@ select:focus {
     background: #E8D9BD !important;
 }
 
-/* Rodapé */
+/* =================================
+   RODAPÉ
+================================= */
 
 #footer {
     color: #174D38;
 }
 
-/* =========================================
-   MODO ESCURO - FUNDO PRETO
-========================================= */
+/* =================================
+   MODO ESCURO
+================================= */
 
-html[data-theme="dark"],
-html[data-theme="dark"] body,
-body[data-theme="dark"] {
-    background-color: #000000 !important;
-    color: #FFFFFF !important;
+[data-theme="dark"] {
     color-scheme: dark;
+
+    --primary: #174D38;
+    --secondary: #123B2D;
+    --accent: #E8D9BD;
+    --primary-fg: #FFFFFF;
+
+    --body-fg: #FFFFFF;
+    --body-bg: #000000;
+
+    --header-color: #FFFFFF;
+    --header-branding-color: #7654B8;
+    --header-bg: #174D38;
+    --header-link-color: #FFFFFF;
+
+    --breadcrumbs-fg: #FFFFFF;
+    --breadcrumbs-link-fg: #FFFFFF;
+    --breadcrumbs-bg: #246849;
+
+    --link-fg: #FFFFFF;
+    --link-hover-color: #E8D9BD;
+    --link-selected-fg: #FFFFFF;
+
+    --hairline-color: #333333;
+    --border-color: #333333;
+
+    --darkened-bg: #000000;
+    --selected-bg: #123B2D;
+    --selected-row: #123B2D;
+
+    --close-button-bg: #174D38;
+    --close-button-hover-bg: #123B2D;
+
+    --button-bg: #174D38;
+    --button-hover-bg: #123B2D;
+
+    --default-button-bg: #123B2D;
+    --default-button-hover-bg: #174D38;
+
+    --delete-button-bg: #B83232;
+    --delete-button-hover-bg: #912525;
 }
 
-html[data-theme="dark"] body *,
-body[data-theme="dark"] * {
+/* Fundo principal preto */
+
+[data-theme="dark"] body,
+[data-theme="dark"] #container,
+[data-theme="dark"] #main,
+[data-theme="dark"] #content,
+[data-theme="dark"] #content-main,
+[data-theme="dark"] #content-related,
+[data-theme="dark"] #nav-sidebar,
+[data-theme="dark"] .main,
+[data-theme="dark"] .module,
+[data-theme="dark"] .inline-group,
+[data-theme="dark"] #changelist,
+[data-theme="dark"] #changelist-form,
+[data-theme="dark"] .results,
+[data-theme="dark"] .paginator,
+[data-theme="dark"] .dashboard,
+[data-theme="dark"] .app-list {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+/* Textos no modo escuro */
+
+[data-theme="dark"] #content,
+[data-theme="dark"] #content label,
+[data-theme="dark"] #content h1,
+[data-theme="dark"] #content h2,
+[data-theme="dark"] #content h3,
+[data-theme="dark"] #content p,
+[data-theme="dark"] #content td,
+[data-theme="dark"] #content th,
+[data-theme="dark"] #nav-sidebar a {
+    color: #FFFFFF !important;
+}
+
+/* Tabelas no modo escuro */
+
+[data-theme="dark"] #changelist table,
+[data-theme="dark"] #changelist table thead th,
+[data-theme="dark"] #changelist table tbody td,
+[data-theme="dark"] #changelist table tbody tr,
+[data-theme="dark"] .row1,
+[data-theme="dark"] .row2 {
     background-color: #000000 !important;
     color: #FFFFFF !important;
     border-color: #333333 !important;
 }
 
-/* Mantém o botão de tema verde e o ícone azul */
+/* Campos no modo escuro */
 
-html[data-theme="dark"] #theme-toggle,
-html[data-theme="dark"] .theme-toggle,
-html[data-theme="dark"] button.theme-toggle,
-html[data-theme="dark"] #header .theme-toggle,
-body[data-theme="dark"] #theme-toggle,
-body[data-theme="dark"] .theme-toggle {
-    background-color: #174D38 !important;
-    color: #2563EB !important;
-    border-color: #174D38 !important;
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background-color: #111111 !important;
+    color: #FFFFFF !important;
+    border-color: #444444 !important;
 }
 
-html[data-theme="dark"] #theme-toggle svg,
-html[data-theme="dark"] .theme-toggle svg,
-html[data-theme="dark"] button.theme-toggle svg,
-body[data-theme="dark"] #theme-toggle svg,
-body[data-theme="dark"] .theme-toggle svg {
-    color: #2563EB !important;
-    fill: currentColor !important;
-    stroke: currentColor !important;
+/* Cabeçalho continua verde */
+
+[data-theme="dark"] #header {
+    background-color: #174D38 !important;
+}
+
+/* Breadcrumbs continuam verde-claro */
+
+[data-theme="dark"] div.breadcrumbs {
+    background-color: #246849 !important;
+}
+
+/* Botão de tema continua verde */
+
+[data-theme="dark"] #theme-toggle,
+[data-theme="dark"] .theme-toggle {
+    background-color: #174D38 !important;
 }
