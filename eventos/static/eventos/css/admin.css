@@ -97,6 +97,17 @@ div.breadcrumbs a:hover {
 button.theme-toggle,
 #header .theme-toggle {
     background-color: #174D38 !important;
+    color: #FFFFFF !important;
+    border-color: #174D38 !important;
+}
+
+#theme-toggle svg,
+.theme-toggle svg,
+button.theme-toggle svg,
+#header .theme-toggle svg {
+    color: inherit !important;
+    fill: currentColor !important;
+    stroke: currentColor !important;
 }
 
 /* Ícones de calendário e relógio */
