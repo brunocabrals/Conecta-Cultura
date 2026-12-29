@@ -1,11 +1,10 @@
 
-/* =================================
-   CONECTA CULTURA - DJANGO ADMIN
-================================= */
+/* CONECTA CULTURA - DJANGO ADMIN */
 
 :root {
     --verde: #174D38;
     --verde-escuro: #123B2D;
+    --verde-claro: #246849;
     --bege: #E8D9BD;
     --fundo: #F8F7F3;
     --branco: #FFFFFF;
@@ -13,27 +12,67 @@
     --vermelho: #B83232;
 }
 
+/* Cores gerais do Django */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+    --primary: #174D38;
+    --secondary: #123B2D;
+    --accent: #E8D9BD;
+    --primary-fg: #FFFFFF;
+    --body-fg: #174D38;
+    --body-bg: #F8F7F3;
+    --header-color: #FFFFFF;
+    --header-branding-color: #3C009D;
+    --header-bg: #174D38;
+    --header-link-color: #FFFFFF;
+    --breadcrumbs-fg: #174D38;
+    --breadcrumbs-link-fg: #174D38;
+    --breadcrumbs-bg: #E8D9BD;
+    --link-fg: #174D38;
+    --link-hover-color: #3C009D;
+    --link-selected-fg: #123B2D;
+    --hairline-color: #DDD5C7;
+    --border-color: #DDD5C7;
+    --darkened-bg: #EFE8DA;
+    --selected-bg: #E8D9BD;
+    --selected-row: #EFE8DA;
+    --close-button-bg: #174D38;
+    --close-button-hover-bg: #123B2D;
+    --button-bg: #174D38;
+    --button-hover-bg: #123B2D;
+    --default-button-bg: #123B2D;
+    --default-button-hover-bg: #174D38;
+    --delete-button-bg: #B83232;
+    --delete-button-hover-bg: #912525;
+}
+
 /* Fundo geral */
 body {
     background: var(--fundo);
+    color: var(--verde-escuro);
     font-family: Arial, sans-serif;
 }
 
 /* Barra superior */
 #header {
-    background: var(--verde);
+    background: var(--verde) !important;
     color: var(--branco);
     padding: 15px 25px;
 }
 
-/* Nome do painel */
+/* Nome Conecta Cultura */
 #branding h1,
 #branding h1 a,
-#branding h1 a:visited {
-    color: var(--branco);
+#branding h1 a:link,
+#branding h1 a:visited,
+#branding h1 a:hover {
+    color: var(--roxo) !important;
     font-size: 23px;
     font-weight: bold;
     text-decoration: none;
+    text-shadow: none;
+    font-style: normal;
 }
 
 /* Usuário e opções superiores */
@@ -42,29 +81,29 @@ body {
 }
 
 #user-tools a {
-    color: var(--branco);
+    color: var(--branco) !important;
 }
 
-/* Breadcrumbs */
+/* Barra de navegação */
 div.breadcrumbs {
-    background: var(--bege);
-    color: var(--verde-escuro);
+    background: var(--bege) !important;
+    color: var(--verde-escuro) !important;
     padding: 12px 25px;
 }
 
 div.breadcrumbs a {
-    color: var(--verde);
+    color: var(--verde) !important;
 }
 
 /* Títulos dos módulos */
 .module h2,
 .module caption,
 .inline-group h2 {
-    background: var(--verde);
-    color: var(--branco);
+    background: var(--verde) !important;
+    color: var(--branco) !important;
 }
 
-/* Caixas e tabelas */
+/* Módulos e caixas */
 .module {
     border-radius: 8px;
     overflow: hidden;
@@ -75,6 +114,7 @@ div.breadcrumbs a {
     padding-top: 10px;
 }
 
+/* Tabelas */
 table thead th {
     background: #EFE8DA;
     color: var(--verde-escuro);
@@ -96,7 +136,7 @@ input[type="submit"],
 input[type="button"],
 .submit-row input,
 a.button {
-    background: var(--verde);
+    background: var(--verde) !important;
     color: var(--branco) !important;
     border-radius: 6px;
     border: none;
@@ -107,19 +147,19 @@ a.button {
 input[type="submit"]:hover,
 input[type="button"]:hover,
 .submit-row input:hover {
-    background: var(--verde-escuro);
+    background: var(--verde-escuro) !important;
 }
 
 /* Botão principal */
 .button.default,
 input[type="submit"].default {
-    background: var(--verde-escuro);
+    background: var(--verde-escuro) !important;
 }
 
 /* Botões de exclusão */
 .deletelink,
 .deletelink-box a {
-    background: var(--vermelho);
+    background: var(--vermelho) !important;
     color: var(--branco) !important;
     border-radius: 6px;
 }
@@ -143,17 +183,33 @@ textarea:focus {
     border-radius: 6px;
 }
 
-/* Painel lateral e filtros */
+/* Filtros laterais */
 #changelist-filter h2 {
-    background: var(--verde);
-    color: var(--branco);
+    background: var(--verde) !important;
+    color: var(--branco) !important;
 }
 
 #changelist-filter h3 {
     color: var(--verde-escuro);
 }
 
+/* Elementos selecionados */
+.selected,
+tr.selected {
+    background: #E8D9BD !important;
+}
+
 /* Rodapé */
 #footer {
     color: #777;
+}
+
+/* Seletor de tema */
+.theme-toggle {
+    color: var(--bege) !important;
+}
+
+.theme-toggle svg {
+    color: var(--bege) !important;
+    fill: currentColor;
 }
