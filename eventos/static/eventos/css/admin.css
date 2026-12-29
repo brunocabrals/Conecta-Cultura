@@ -12,7 +12,7 @@
     --vermelho: #B83232;
 }
 
-/* Cores gerais - modo claro */
+/* Modo claro */
 
 :root,
 [data-theme="light"] {
@@ -29,7 +29,7 @@
     --header-color: #FFFFFF;
     --header-branding-color: #7654B8;
     --header-bg: #174D38;
-    --header-link-color: #246849;
+    --header-link-color: #FFFFFF;
 
     --breadcrumbs-fg: #FFFFFF;
     --breadcrumbs-link-fg: #FFFFFF;
@@ -74,13 +74,15 @@
     font-weight: 700;
 }
 
-/* E-mail e identificação do usuário */
+/* Textos da navbar */
 
 #user-tools,
 #user-tools a,
 #header #user-tools,
-#header #user-tools a {
-    color: #246849 !important;
+#header #user-tools a,
+#header a,
+#header span {
+    color: #FFFFFF !important;
 }
 
 #user-tools a:hover,
@@ -121,25 +123,16 @@ button.theme-toggle,
 #header .theme-toggle {
     background-color: #174D38 !important;
     border-color: #174D38 !important;
-    color: #246849 !important;
+    color: inherit !important;
 }
 
-/* Ícone de sol e lua */
+/* Ícones originais do Django */
 
 #theme-toggle svg,
 .theme-toggle svg,
-button.theme-toggle svg,
-#header .theme-toggle svg {
-    color: #246849 !important;
-    fill: #246849 !important;
-    stroke: #246849 !important;
-}
-
-#theme-toggle:hover,
-.theme-toggle:hover,
-button.theme-toggle:hover,
-#header .theme-toggle:hover {
-    background-color: #174D38 !important;
+button.theme-toggle svg {
+    fill: currentColor !important;
+    stroke: currentColor !important;
 }
 
 /* Links gerais */
@@ -175,15 +168,6 @@ a.button:hover {
     background: #123B2D !important;
     border-color: #123B2D !important;
     color: #FFFFFF !important;
-}
-
-/* Botão de tema preservado */
-
-#theme-toggle,
-#theme-toggle:hover,
-.theme-toggle,
-.theme-toggle:hover {
-    background-color: #174D38 !important;
 }
 
 /* Botão de exclusão */
@@ -310,6 +294,16 @@ select:focus {
     background-color: #174D38 !important;
 }
 
+/* Navbar no modo escuro */
+
+[data-theme="dark"] #header,
+[data-theme="dark"] #header a,
+[data-theme="dark"] #header span,
+[data-theme="dark"] #user-tools,
+[data-theme="dark"] #user-tools a {
+    color: #FFFFFF !important;
+}
+
 /* Navegação no modo escuro */
 
 [data-theme="dark"] .breadcrumbs,
@@ -319,24 +313,17 @@ select:focus {
     color: #FFFFFF !important;
 }
 
-/* Ícones e e-mail no modo escuro */
+[data-theme="dark"] .breadcrumbs a,
+[data-theme="dark"] #breadcrumbs a {
+    color: #FFFFFF !important;
+}
+
+/* Botão de tema no modo escuro */
 
 [data-theme="dark"] #theme-toggle,
 [data-theme="dark"] .theme-toggle {
     background-color: #174D38 !important;
-    color: #246849 !important;
-}
-
-[data-theme="dark"] #theme-toggle svg,
-[data-theme="dark"] .theme-toggle svg {
-    color: #246849 !important;
-    fill: #246849 !important;
-    stroke: #246849 !important;
-}
-
-[data-theme="dark"] #user-tools,
-[data-theme="dark"] #user-tools a {
-    color: #246849 !important;
+    color: inherit !important;
 }
 
 /* Tabelas no modo escuro */
