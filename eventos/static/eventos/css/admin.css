@@ -96,9 +96,9 @@ div.breadcrumbs a:hover {
 .theme-toggle,
 button.theme-toggle,
 #header .theme-toggle {
-    background-color: #174D38 !important;
+    background: #174D38 !important;
     color: #7654B8 !important;
-    border: 1px solid #7654B8 !important;
+    border: 1px solid #174D38 !important;
     border-radius: 6px;
 }
 
@@ -111,25 +111,37 @@ button.theme-toggle svg,
     stroke: #7654B8 !important;
 }
 
-#theme-toggle:hover,
-.theme-toggle:hover {
-    background-color: #123B2D !important;
+#theme-toggle svg *,
+.theme-toggle svg *,
+button.theme-toggle svg * {
+    fill: #7654B8 !important;
+    stroke: #7654B8 !important;
 }
 
-/* Ícones de calendário e relógio */
+#theme-toggle:hover,
+.theme-toggle:hover {
+    background: #123B2D !important;
+}
 
-.datetimeshortcuts a {
+/* Ícone do calendário e do relógio */
+
+.datetimeshortcuts a:first-child {
     background-color: #F8F7F3 !important;
     color: #7654B8 !important;
     border: none !important;
     box-shadow: none !important;
-    filter: invert(40%) sepia(23%) saturate(1200%)
-        hue-rotate(225deg) brightness(90%) contrast(85%);
 }
 
-.datetimeshortcuts a:hover {
-    background-color: #F8F7F3 !important;
+/* Desenho dos ícones */
+
+.datetimeshortcuts a:first-child img,
+.datetimeshortcuts a:first-child svg,
+.datetimeshortcuts a:first-child span {
     color: #7654B8 !important;
+    fill: #7654B8 !important;
+    stroke: #7654B8 !important;
+    filter: invert(40%) sepia(23%) saturate(1200%)
+        hue-rotate(225deg) brightness(90%) contrast(85%);
 }
 
 /* Links gerais */
