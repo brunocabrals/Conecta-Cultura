@@ -67,12 +67,23 @@ body {
 #branding h1 a:link,
 #branding h1 a:visited,
 #branding h1 a:hover {
-    color: var(--roxo) !important;
+    color: #3c009d !important;
     font-size: 23px;
     font-weight: bold;
     text-decoration: none;
     text-shadow: none;
     font-style: normal;
+}
+
+/* Barra de navegação */
+div.breadcrumbs {
+    background: #174D38 !important;
+    color: #FFFFFF !important;
+    padding: 12px 25px;
+}
+
+div.breadcrumbs a {
+    color: #E8D9BD !important;
 }
 
 /* Usuário e opções superiores */
