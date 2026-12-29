@@ -241,23 +241,30 @@ select:focus {
     color: #174D38;
 }
 
-
 /* Modo escuro */
 
 [data-theme="dark"] {
     color-scheme: dark;
+
+    --primary: #174D38;
+    --secondary: #123B2D;
+    --accent: #E8D9BD;
+    --primary-fg: #FFFFFF;
 
     --body-fg: #FFFFFF;
     --body-bg: #000000;
 
     --header-bg: #174D38;
     --header-color: #FFFFFF;
+    --header-link-color: #FFFFFF;
 
     --breadcrumbs-bg: #246849;
     --breadcrumbs-fg: #FFFFFF;
+    --breadcrumbs-link-fg: #FFFFFF;
 
     --link-fg: #FFFFFF;
     --link-hover-color: #E8D9BD;
+    --link-selected-fg: #FFFFFF;
 
     --darkened-bg: #000000;
     --selected-bg: #000000;
@@ -265,98 +272,162 @@ select:focus {
 
     --hairline-color: #222222;
     --border-color: #222222;
+
+    --button-bg: #174D38;
+    --button-hover-bg: #123B2D;
+    --default-button-bg: #123B2D;
+    --default-button-hover-bg: #174D38;
 }
 
-/* Toda a área de trabalho preta */
+/* Fundo principal preto */
 
-html[data-theme="dark"] body,
-html[data-theme="dark"] body *,
-html[data-theme="dark"] #container,
-html[data-theme="dark"] #main,
-html[data-theme="dark"] #content,
-html[data-theme="dark"] #content-main,
-html[data-theme="dark"] #content-related,
-html[data-theme="dark"] #nav-sidebar,
-html[data-theme="dark"] #nav-sidebar-inner,
-html[data-theme="dark"] .main,
-html[data-theme="dark"] .module,
-html[data-theme="dark"] .inline-group,
-html[data-theme="dark"] .form-row,
-html[data-theme="dark"] .results,
-html[data-theme="dark"] .paginator,
-html[data-theme="dark"] #changelist,
-html[data-theme="dark"] #changelist-form,
-html[data-theme="dark"] #toolbar,
-html[data-theme="dark"] .dashboard,
-html[data-theme="dark"] fieldset {
-    background-color: #000000 !important;
+:is(html, body)[data-theme="dark"] {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+:is(html, body)[data-theme="dark"] body,
+:is(html, body)[data-theme="dark"] #container,
+:is(html, body)[data-theme="dark"] #main,
+:is(html, body)[data-theme="dark"] #content,
+:is(html, body)[data-theme="dark"] #content-main,
+:is(html, body)[data-theme="dark"] #content-related,
+:is(html, body)[data-theme="dark"] .main,
+:is(html, body)[data-theme="dark"] .dashboard,
+:is(html, body)[data-theme="dark"] .colMS,
+:is(html, body)[data-theme="dark"] .colSM {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+/* Painéis e categorias pretos */
+
+:is(html, body)[data-theme="dark"] .module,
+:is(html, body)[data-theme="dark"] .module h2,
+:is(html, body)[data-theme="dark"] .module caption,
+:is(html, body)[data-theme="dark"] .module table,
+:is(html, body)[data-theme="dark"] .module tbody,
+:is(html, body)[data-theme="dark"] .module tr,
+:is(html, body)[data-theme="dark"] .module td,
+:is(html, body)[data-theme="dark"] .module th,
+:is(html, body)[data-theme="dark"] .inline-group,
+:is(html, body)[data-theme="dark"] .inline-group h2,
+:is(html, body)[data-theme="dark"] fieldset,
+:is(html, body)[data-theme="dark"] .form-row {
+    background: #000000 !important;
     color: #FFFFFF !important;
     border-color: #222222 !important;
 }
 
-/* Cabeçalho verde */
+/* Menu lateral preto */
 
-html[data-theme="dark"] #header {
+:is(html, body)[data-theme="dark"] #nav-sidebar,
+:is(html, body)[data-theme="dark"] #nav-sidebar-inner,
+:is(html, body)[data-theme="dark"] #nav-sidebar .module,
+:is(html, body)[data-theme="dark"] #nav-sidebar .current-model,
+:is(html, body)[data-theme="dark"] #nav-sidebar .current-app {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+/* Listas e tabelas pretas */
+
+:is(html, body)[data-theme="dark"] #changelist,
+:is(html, body)[data-theme="dark"] #changelist-form,
+:is(html, body)[data-theme="dark"] #changelist table,
+:is(html, body)[data-theme="dark"] #changelist table thead,
+:is(html, body)[data-theme="dark"] #changelist table tbody,
+:is(html, body)[data-theme="dark"] #changelist table tr,
+:is(html, body)[data-theme="dark"] #changelist table th,
+:is(html, body)[data-theme="dark"] #changelist table td,
+:is(html, body)[data-theme="dark"] .results,
+:is(html, body)[data-theme="dark"] .row1,
+:is(html, body)[data-theme="dark"] .row2,
+:is(html, body)[data-theme="dark"] .paginator,
+:is(html, body)[data-theme="dark"] #toolbar {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border-color: #222222 !important;
+}
+
+/* Textos brancos no modo escuro */
+
+:is(html, body)[data-theme="dark"] #content h1,
+:is(html, body)[data-theme="dark"] #content h2,
+:is(html, body)[data-theme="dark"] #content h3,
+:is(html, body)[data-theme="dark"] #content p,
+:is(html, body)[data-theme="dark"] #content label,
+:is(html, body)[data-theme="dark"] #content li,
+:is(html, body)[data-theme="dark"] #nav-sidebar a,
+:is(html, body)[data-theme="dark"] #nav-sidebar th,
+:is(html, body)[data-theme="dark"] #nav-sidebar td,
+:is(html, body)[data-theme="dark"] #content-main a {
+    color: #FFFFFF !important;
+}
+
+/* Links no modo escuro */
+
+:is(html, body)[data-theme="dark"] a {
+    color: #FFFFFF !important;
+}
+
+:is(html, body)[data-theme="dark"] a:hover {
+    color: #E8D9BD !important;
+}
+
+/* Cabeçalho verde preservado */
+
+:is(html, body)[data-theme="dark"] #header {
+    background: #174D38 !important;
+    color: #FFFFFF !important;
+}
+
+:is(html, body)[data-theme="dark"] #header a,
+:is(html, body)[data-theme="dark"] #header span,
+:is(html, body)[data-theme="dark"] #user-tools,
+:is(html, body)[data-theme="dark"] #user-tools a {
+    color: #FFFFFF !important;
+}
+
+/* Barra de navegação verde-clara preservada */
+
+:is(html, body)[data-theme="dark"] .breadcrumbs,
+:is(html, body)[data-theme="dark"] #breadcrumbs,
+:is(html, body)[data-theme="dark"] nav.breadcrumbs {
+    background: #246849 !important;
+    color: #FFFFFF !important;
+}
+
+:is(html, body)[data-theme="dark"] .breadcrumbs a,
+:is(html, body)[data-theme="dark"] #breadcrumbs a {
+    color: #FFFFFF !important;
+}
+
+/* Botão de tema preservado */
+
+:is(html, body)[data-theme="dark"] #theme-toggle,
+:is(html, body)[data-theme="dark"] .theme-toggle {
     background-color: #174D38 !important;
-    color: #FFFFFF !important;
 }
 
-html[data-theme="dark"] #header a,
-html[data-theme="dark"] #header span,
-html[data-theme="dark"] #user-tools,
-html[data-theme="dark"] #user-tools a {
-    color: #FFFFFF !important;
-}
+/* Botões verdes preservados */
 
-/* Barra de navegação verde-clara */
-
-html[data-theme="dark"] .breadcrumbs,
-html[data-theme="dark"] #breadcrumbs,
-html[data-theme="dark"] nav.breadcrumbs {
-    background-color: #246849 !important;
-    color: #FFFFFF !important;
-}
-
-html[data-theme="dark"] .breadcrumbs a,
-html[data-theme="dark"] #breadcrumbs a {
-    color: #FFFFFF !important;
-}
-
-/* Botão de tema */
-
-html[data-theme="dark"] #theme-toggle,
-html[data-theme="dark"] .theme-toggle {
-    background-color: #174D38 !important;
-}
-
-/* Botões verdes */
-
-html[data-theme="dark"] .button,
-html[data-theme="dark"] input[type="submit"],
-html[data-theme="dark"] input[type="button"],
-html[data-theme="dark"] .submit-row input,
-html[data-theme="dark"] a.button {
-    background-color: #174D38 !important;
+:is(html, body)[data-theme="dark"] .button,
+:is(html, body)[data-theme="dark"] input[type="submit"],
+:is(html, body)[data-theme="dark"] input[type="button"],
+:is(html, body)[data-theme="dark"] .submit-row input,
+:is(html, body)[data-theme="dark"] a.button {
+    background: #174D38 !important;
     color: #FFFFFF !important;
     border-color: #174D38 !important;
 }
 
 /* Campos pretos */
 
-html[data-theme="dark"] input,
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] select {
-    background-color: #000000 !important;
+:is(html, body)[data-theme="dark"] input,
+:is(html, body)[data-theme="dark"] textarea,
+:is(html, body)[data-theme="dark"] select {
+    background: #000000 !important;
     color: #FFFFFF !important;
     border-color: #333333 !important;
-}
-
-/* Links e textos */
-
-html[data-theme="dark"] a {
-    color: #FFFFFF;
-}
-
-html[data-theme="dark"] a:hover {
-    color: #E8D9BD;
 }
