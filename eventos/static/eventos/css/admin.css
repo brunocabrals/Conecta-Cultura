@@ -1,5 +1,5 @@
 
-/* admin css Conecta Cultura */
+/* Identidade visual Conecta Cultura */
 
 :root {
     --verde: #174D38;
@@ -32,7 +32,7 @@
 
     --breadcrumbs-fg: #FFFFFF;
     --breadcrumbs-link-fg: #E8D9BD;
-    --breadcrumbs-bg: #174D38;
+    --breadcrumbs-bg: #246849;
 
     --link-fg: #174D38;
     --link-hover-color: #7654B8;
@@ -75,37 +75,61 @@
     font-weight: 700;
 }
 
-/* Barra de navegação e breadcrumbs */
+/* Barra Início / Eventos / Adicionar evento */
 
 div.breadcrumbs {
-    background: #174D38 !important;
+    background: #246849 !important;
     color: #FFFFFF !important;
 }
 
 div.breadcrumbs a {
-    color: #E8D9BD !important;
-}
-
-div.breadcrumbs a:hover {
     color: #FFFFFF !important;
 }
 
-/* Ícone de tema claro/escuro */
-
-.theme-toggle,
-#theme-toggle,
-button.theme-toggle,
-#header .theme-toggle {
-    color: #7654B8 !important;
+div.breadcrumbs a:hover {
+    color: #E8D9BD !important;
 }
 
-.theme-toggle svg,
+/* Botão de alternar tema */
+
+#theme-toggle,
+.theme-toggle,
+button.theme-toggle,
+#header .theme-toggle {
+    background-color: #174D38 !important;
+    color: #7654B8 !important;
+    border: 1px solid #7654B8 !important;
+    border-radius: 6px;
+}
+
 #theme-toggle svg,
+.theme-toggle svg,
 button.theme-toggle svg,
 #header .theme-toggle svg {
     color: #7654B8 !important;
     fill: #7654B8 !important;
     stroke: #7654B8 !important;
+}
+
+#theme-toggle:hover,
+.theme-toggle:hover {
+    background-color: #123B2D !important;
+}
+
+/* Ícones de calendário e relógio */
+
+.datetimeshortcuts a {
+    background-color: #F8F7F3 !important;
+    color: #7654B8 !important;
+    border: none !important;
+    box-shadow: none !important;
+    filter: invert(40%) sepia(23%) saturate(1200%)
+        hue-rotate(225deg) brightness(90%) contrast(85%);
+}
+
+.datetimeshortcuts a:hover {
+    background-color: #F8F7F3 !important;
+    color: #7654B8 !important;
 }
 
 /* Links gerais */
