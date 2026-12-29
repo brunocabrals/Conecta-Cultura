@@ -1,5 +1,5 @@
 
-/* Identidade visual Conecta Cultura */
+/* admin css Conecta Cultura */
 
 :root {
     --verde: #174D38;
@@ -8,11 +8,12 @@
     --bege: #E8D9BD;
     --fundo: #F8F7F3;
     --branco: #FFFFFF;
-    --roxo: #3c009d;
+    --roxo: #7654B8;
     --vermelho: #B83232;
 }
 
-/* Cores gerais do Django */
+/* Cores gerais do Django Admin */
+
 :root,
 [data-theme="light"],
 [data-theme="dark"] {
@@ -25,7 +26,7 @@
     --body-bg: #F8F7F3;
 
     --header-color: #FFFFFF;
-    --header-branding-color: #3c009d;
+    --header-branding-color: #7654B8;
     --header-bg: #174D38;
     --header-link-color: #FFFFFF;
 
@@ -34,11 +35,12 @@
     --breadcrumbs-bg: #174D38;
 
     --link-fg: #174D38;
-    --link-hover-color: #3c009d;
+    --link-hover-color: #7654B8;
     --link-selected-fg: #123B2D;
 
     --hairline-color: #DDD5C7;
     --border-color: #DDD5C7;
+
     --darkened-bg: #EFE8DA;
     --selected-bg: #E8D9BD;
     --selected-row: #EFE8DA;
@@ -48,6 +50,7 @@
 
     --button-bg: #174D38;
     --button-hover-bg: #123B2D;
+
     --default-button-bg: #123B2D;
     --default-button-hover-bg: #174D38;
 
@@ -55,190 +58,160 @@
     --delete-button-hover-bg: #912525;
 }
 
-/* Fundo geral */
-body {
-    background: var(--fundo) !important;
-    color: var(--verde-escuro) !important;
-    font-family: Arial, sans-serif;
-}
+/* Cabeçalho principal */
 
-/* Cabeçalho superior */
 #header {
-    background: var(--verde) !important;
-    color: var(--branco) !important;
-    padding: 15px 25px;
+    background: #174D38 !important;
+    color: #FFFFFF !important;
 }
 
 /* Nome Conecta Cultura */
-#branding h1,
-#branding h1 a,
-#branding h1 a:link,
-#branding h1 a:visited,
-#branding h1 a:hover {
-    color: #3c009d !important;
-    font-size: 23px !important;
-    font-weight: bold !important;
+
+#site-name,
+#site-name a {
+    color: #7654B8 !important;
     text-decoration: none !important;
     text-shadow: none !important;
-    font-style: normal !important;
+    font-weight: 700;
 }
 
-/* Informações do usuário */
-#user-tools {
-    color: var(--bege) !important;
-}
+/* Barra de navegação e breadcrumbs */
 
-#user-tools a {
-    color: var(--branco) !important;
-}
-
-/* Barra de navegação */
-.breadcrumbs,
-div.breadcrumbs,
-#breadcrumbs,
-#content .breadcrumbs,
-#container .breadcrumbs {
+div.breadcrumbs {
     background: #174D38 !important;
-    background-color: #174D38 !important;
-    background-image: none !important;
     color: #FFFFFF !important;
-    padding: 12px 25px;
 }
 
-.breadcrumbs a,
-div.breadcrumbs a,
-#breadcrumbs a,
-#content .breadcrumbs a {
+div.breadcrumbs a {
     color: #E8D9BD !important;
 }
 
-/* Ícone do sol e seletor de tema */
+div.breadcrumbs a:hover {
+    color: #FFFFFF !important;
+}
+
+/* Ícone de tema claro/escuro */
+
 .theme-toggle,
 #theme-toggle,
 button.theme-toggle,
 #header .theme-toggle {
-    color: #174D38 !important;
-    background-color: transparent !important;
-    border-color: transparent !important;
+    color: #7654B8 !important;
 }
 
 .theme-toggle svg,
 #theme-toggle svg,
 button.theme-toggle svg,
 #header .theme-toggle svg {
-    color: #174D38 !important;
-    fill: currentColor !important;
-    stroke: currentColor !important;
+    color: #7654B8 !important;
+    fill: #7654B8 !important;
+    stroke: #7654B8 !important;
 }
 
-/* Títulos dos módulos */
-.module h2,
-.module caption,
-.inline-group h2 {
-    background: var(--verde) !important;
-    color: var(--branco) !important;
-}
+/* Links gerais */
 
-/* Módulos e caixas */
-.module {
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid #E5DFD2;
-}
-
-#content-main {
-    padding-top: 10px;
-}
-
-/* Tabelas */
-table thead th {
-    background: #EFE8DA !important;
-    color: var(--verde-escuro) !important;
-}
-
-/* Links */
 a:link,
 a:visited {
-    color: var(--verde);
+    color: #174D38;
 }
 
 a:hover {
-    color: var(--roxo);
+    color: #7654B8;
 }
 
 /* Botões */
+
 .button,
 input[type="submit"],
 input[type="button"],
 .submit-row input,
+button,
 a.button {
-    background: var(--verde) !important;
-    color: var(--branco) !important;
-    border-radius: 6px;
-    border: none;
-    padding: 9px 15px;
+    background: #174D38 !important;
+    color: #FFFFFF !important;
+    border-color: #174D38 !important;
 }
 
 .button:hover,
 input[type="submit"]:hover,
 input[type="button"]:hover,
 .submit-row input:hover,
+button:hover,
 a.button:hover {
-    background: var(--verde-escuro) !important;
-    color: var(--branco) !important;
+    background: #123B2D !important;
+    border-color: #123B2D !important;
+    color: #FFFFFF !important;
 }
 
-/* Botão principal */
-.button.default,
-input[type="submit"].default {
-    background: var(--verde-escuro) !important;
-    color: var(--branco) !important;
-}
+/* Botão de exclusão */
 
-/* Botões de exclusão */
 .deletelink,
 .deletelink-box a {
-    background: var(--vermelho) !important;
-    color: var(--branco) !important;
-    border-radius: 6px;
+    background: #B83232 !important;
+    color: #FFFFFF !important;
+}
+
+.deletelink:hover,
+.deletelink-box a:hover {
+    background: #912525 !important;
 }
 
 /* Campos de formulário */
+
 input,
+textarea,
 select,
-textarea {
-    border-radius: 5px;
+.vTextField,
+.vLargeTextField {
+    border-color: #DDD5C7 !important;
 }
 
 input:focus,
-select:focus,
-textarea:focus {
-    border-color: var(--verde) !important;
-    outline-color: var(--verde) !important;
+textarea:focus,
+select:focus {
+    border-color: #174D38 !important;
+    outline-color: #174D38 !important;
 }
 
-/* Mensagens */
-.messagelist li {
-    border-radius: 6px;
+/* Tabelas e listas */
+
+#changelist table thead th {
+    background: #EFE8DA;
 }
 
-/* Filtros laterais */
-#changelist-filter h2 {
-    background: var(--verde) !important;
-    color: var(--branco) !important;
+#changelist table tbody tr.selected {
+    background: #E8D9BD;
 }
 
-#changelist-filter h3 {
-    color: var(--verde-escuro) !important;
+.row1 {
+    background: #F8F7F3;
 }
 
-/* Elementos selecionados */
-.selected,
-tr.selected {
+.row2 {
+    background: #EFE8DA;
+}
+
+/* Módulos do painel */
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: #174D38 !important;
+    color: #FFFFFF !important;
+}
+
+/* Barra lateral */
+
+#nav-sidebar {
+    background: #F8F7F3;
+}
+
+#nav-sidebar .current-model {
     background: #E8D9BD !important;
 }
 
 /* Rodapé */
+
 #footer {
-    color: #777777;
+    color: #174D38;
 }
