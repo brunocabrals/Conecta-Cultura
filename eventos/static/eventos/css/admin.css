@@ -119,11 +119,9 @@ div.breadcrumbs a:hover {
 
 #theme-toggle,
 .theme-toggle,
-button.theme-toggle,
-#header .theme-toggle {
+button.theme-toggle {
     background-color: #174D38 !important;
     border-color: #174D38 !important;
-    color: inherit !important;
 }
 
 /* Ícones originais do Django */
@@ -131,8 +129,8 @@ button.theme-toggle,
 #theme-toggle svg,
 .theme-toggle svg,
 button.theme-toggle svg {
-    fill: currentColor !important;
-    stroke: currentColor !important;
+    fill: currentColor;
+    stroke: currentColor;
 }
 
 /* Links gerais */
@@ -268,70 +266,69 @@ select:focus {
     --border-color: #333333;
 }
 
-/* Fundo preto */
+/* Fundo preto abaixo das barras verdes */
 
-[data-theme="dark"] body,
-[data-theme="dark"] #container,
-[data-theme="dark"] #main,
-[data-theme="dark"] #content,
-[data-theme="dark"] #content-main,
-[data-theme="dark"] #content-related,
-[data-theme="dark"] .main,
-[data-theme="dark"] .module,
-[data-theme="dark"] .inline-group,
-[data-theme="dark"] #changelist,
-[data-theme="dark"] #changelist-form,
-[data-theme="dark"] .results,
-[data-theme="dark"] .paginator,
-[data-theme="dark"] .dashboard {
+html[data-theme="dark"] body,
+html[data-theme="dark"] #container,
+html[data-theme="dark"] #main,
+html[data-theme="dark"] #content,
+html[data-theme="dark"] #content-main,
+html[data-theme="dark"] #content-related,
+html[data-theme="dark"] .main,
+html[data-theme="dark"] .dashboard,
+html[data-theme="dark"] #changelist,
+html[data-theme="dark"] #changelist-form,
+html[data-theme="dark"] .results,
+html[data-theme="dark"] .paginator,
+html[data-theme="dark"] .module,
+html[data-theme="dark"] .inline-group {
     background-color: #000000 !important;
     color: #FFFFFF !important;
 }
 
-/* Cabeçalho no modo escuro */
+/* Cabeçalho preservado no modo escuro */
 
-[data-theme="dark"] #header {
+html[data-theme="dark"] #header {
     background-color: #174D38 !important;
-}
-
-/* Navbar no modo escuro */
-
-[data-theme="dark"] #header,
-[data-theme="dark"] #header a,
-[data-theme="dark"] #header span,
-[data-theme="dark"] #user-tools,
-[data-theme="dark"] #user-tools a {
     color: #FFFFFF !important;
 }
 
-/* Navegação no modo escuro */
+/* Navbar preservada no modo escuro */
 
-[data-theme="dark"] .breadcrumbs,
-[data-theme="dark"] #breadcrumbs,
-[data-theme="dark"] nav.breadcrumbs {
+html[data-theme="dark"] #header a,
+html[data-theme="dark"] #header span,
+html[data-theme="dark"] #user-tools,
+html[data-theme="dark"] #user-tools a {
+    color: #FFFFFF !important;
+}
+
+/* Barra verde preservada no modo escuro */
+
+html[data-theme="dark"] .breadcrumbs,
+html[data-theme="dark"] #breadcrumbs,
+html[data-theme="dark"] nav.breadcrumbs {
     background-color: #246849 !important;
     color: #FFFFFF !important;
 }
 
-[data-theme="dark"] .breadcrumbs a,
-[data-theme="dark"] #breadcrumbs a {
+html[data-theme="dark"] .breadcrumbs a,
+html[data-theme="dark"] #breadcrumbs a {
     color: #FFFFFF !important;
 }
 
-/* Botão de tema no modo escuro */
+/* Botão de tema preservado */
 
-[data-theme="dark"] #theme-toggle,
-[data-theme="dark"] .theme-toggle {
+html[data-theme="dark"] #theme-toggle,
+html[data-theme="dark"] .theme-toggle {
     background-color: #174D38 !important;
-    color: inherit !important;
 }
 
 /* Tabelas no modo escuro */
 
-[data-theme="dark"] #changelist table,
-[data-theme="dark"] #changelist table th,
-[data-theme="dark"] #changelist table td,
-[data-theme="dark"] #changelist table tbody tr {
+html[data-theme="dark"] #changelist table,
+html[data-theme="dark"] #changelist table th,
+html[data-theme="dark"] #changelist table td,
+html[data-theme="dark"] #changelist table tbody tr {
     background-color: #000000 !important;
     color: #FFFFFF !important;
     border-color: #333333 !important;
@@ -339,9 +336,9 @@ select:focus {
 
 /* Campos no modo escuro */
 
-[data-theme="dark"] input,
-[data-theme="dark"] textarea,
-[data-theme="dark"] select {
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
     background-color: #111111 !important;
     color: #FFFFFF !important;
     border-color: #444444 !important;
