@@ -101,30 +101,7 @@ button.theme-toggle,
     border-color: #174D38 !important;
 }
 
-#theme-toggle svg,
-.theme-toggle svg,
-button.theme-toggle svg,
-#header .theme-toggle svg {
-    color: inherit !important;
-    fill: currentColor !important;
-    stroke: currentColor !important;
-}
-
-/* Ícones de calendário e relógio */
-
-.datetimeshortcuts a {
-    background-color: #F8F7F3 !important;
-    color: #7654B8 !important;
-    border: none !important;
-    box-shadow: none !important;
-    filter: invert(40%) sepia(23%) saturate(1200%)
-        hue-rotate(225deg) brightness(90%) contrast(85%);
-}
-
-.datetimeshortcuts a:hover {
-    background-color: #F8F7F3 !important;
-    color: #7654B8 !important;
-}
+/* Mantém o ícone original de sol e lua do Django */
 
 /* Links gerais */
 
@@ -159,6 +136,15 @@ a.button:hover {
     background: #123B2D !important;
     border-color: #123B2D !important;
     color: #FFFFFF !important;
+}
+
+/* Mantém o botão de tema verde também ao passar o mouse */
+
+#theme-toggle:hover,
+.theme-toggle:hover,
+button.theme-toggle:hover,
+#header .theme-toggle:hover {
+    background-color: #174D38 !important;
 }
 
 /* Botão de exclusão */
