@@ -1,0 +1,159 @@
+
+/* =================================
+   CONECTA CULTURA - DJANGO ADMIN
+================================= */
+
+:root {
+    --verde: #174D38;
+    --verde-escuro: #123B2D;
+    --bege: #E8D9BD;
+    --fundo: #F8F7F3;
+    --branco: #FFFFFF;
+    --roxo: #3C009D;
+    --vermelho: #B83232;
+}
+
+/* Fundo geral */
+body {
+    background: var(--fundo);
+    font-family: Arial, sans-serif;
+}
+
+/* Barra superior */
+#header {
+    background: var(--verde);
+    color: var(--branco);
+    padding: 15px 25px;
+}
+
+/* Nome do painel */
+#branding h1,
+#branding h1 a,
+#branding h1 a:visited {
+    color: var(--branco);
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Usuário e opções superiores */
+#user-tools {
+    color: var(--bege);
+}
+
+#user-tools a {
+    color: var(--branco);
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+    background: var(--bege);
+    color: var(--verde-escuro);
+    padding: 12px 25px;
+}
+
+div.breadcrumbs a {
+    color: var(--verde);
+}
+
+/* Títulos dos módulos */
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: var(--verde);
+    color: var(--branco);
+}
+
+/* Caixas e tabelas */
+.module {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e5dfd2;
+}
+
+#content-main {
+    padding-top: 10px;
+}
+
+table thead th {
+    background: #EFE8DA;
+    color: var(--verde-escuro);
+}
+
+/* Links */
+a:link,
+a:visited {
+    color: var(--verde);
+}
+
+a:hover {
+    color: var(--roxo);
+}
+
+/* Botões */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    background: var(--verde);
+    color: var(--branco) !important;
+    border-radius: 6px;
+    border: none;
+    padding: 9px 15px;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover {
+    background: var(--verde-escuro);
+}
+
+/* Botão principal */
+.button.default,
+input[type="submit"].default {
+    background: var(--verde-escuro);
+}
+
+/* Botões de exclusão */
+.deletelink,
+.deletelink-box a {
+    background: var(--vermelho);
+    color: var(--branco) !important;
+    border-radius: 6px;
+}
+
+/* Campos de formulário */
+input,
+select,
+textarea {
+    border-radius: 5px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--verde);
+    outline-color: var(--verde);
+}
+
+/* Mensagens */
+.messagelist li {
+    border-radius: 6px;
+}
+
+/* Painel lateral e filtros */
+#changelist-filter h2 {
+    background: var(--verde);
+    color: var(--branco);
+}
+
+#changelist-filter h3 {
+    color: var(--verde-escuro);
+}
+
+/* Rodapé */
+#footer {
+    color: #777;
+}
