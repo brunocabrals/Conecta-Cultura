@@ -241,6 +241,7 @@ select:focus {
     color: #174D38;
 }
 
+
 /* Modo escuro */
 
 [data-theme="dark"] {
@@ -259,41 +260,46 @@ select:focus {
     --link-hover-color: #E8D9BD;
 
     --darkened-bg: #000000;
-    --selected-bg: #123B2D;
-    --selected-row: #123B2D;
+    --selected-bg: #000000;
+    --selected-row: #000000;
 
-    --hairline-color: #333333;
-    --border-color: #333333;
+    --hairline-color: #222222;
+    --border-color: #222222;
 }
 
-/* Fundo preto abaixo das barras verdes */
+/* Toda a área de trabalho preta */
 
 html[data-theme="dark"] body,
+html[data-theme="dark"] body *,
 html[data-theme="dark"] #container,
 html[data-theme="dark"] #main,
 html[data-theme="dark"] #content,
 html[data-theme="dark"] #content-main,
 html[data-theme="dark"] #content-related,
+html[data-theme="dark"] #nav-sidebar,
+html[data-theme="dark"] #nav-sidebar-inner,
 html[data-theme="dark"] .main,
-html[data-theme="dark"] .dashboard,
-html[data-theme="dark"] #changelist,
-html[data-theme="dark"] #changelist-form,
+html[data-theme="dark"] .module,
+html[data-theme="dark"] .inline-group,
+html[data-theme="dark"] .form-row,
 html[data-theme="dark"] .results,
 html[data-theme="dark"] .paginator,
-html[data-theme="dark"] .module,
-html[data-theme="dark"] .inline-group {
+html[data-theme="dark"] #changelist,
+html[data-theme="dark"] #changelist-form,
+html[data-theme="dark"] #toolbar,
+html[data-theme="dark"] .dashboard,
+html[data-theme="dark"] fieldset {
     background-color: #000000 !important;
     color: #FFFFFF !important;
+    border-color: #222222 !important;
 }
 
-/* Cabeçalho preservado no modo escuro */
+/* Cabeçalho verde */
 
 html[data-theme="dark"] #header {
     background-color: #174D38 !important;
     color: #FFFFFF !important;
 }
-
-/* Navbar preservada no modo escuro */
 
 html[data-theme="dark"] #header a,
 html[data-theme="dark"] #header span,
@@ -302,7 +308,7 @@ html[data-theme="dark"] #user-tools a {
     color: #FFFFFF !important;
 }
 
-/* Barra verde preservada no modo escuro */
+/* Barra de navegação verde-clara */
 
 html[data-theme="dark"] .breadcrumbs,
 html[data-theme="dark"] #breadcrumbs,
@@ -316,30 +322,41 @@ html[data-theme="dark"] #breadcrumbs a {
     color: #FFFFFF !important;
 }
 
-/* Botão de tema preservado */
+/* Botão de tema */
 
 html[data-theme="dark"] #theme-toggle,
 html[data-theme="dark"] .theme-toggle {
     background-color: #174D38 !important;
 }
 
-/* Tabelas no modo escuro */
+/* Botões verdes */
 
-html[data-theme="dark"] #changelist table,
-html[data-theme="dark"] #changelist table th,
-html[data-theme="dark"] #changelist table td,
-html[data-theme="dark"] #changelist table tbody tr {
+html[data-theme="dark"] .button,
+html[data-theme="dark"] input[type="submit"],
+html[data-theme="dark"] input[type="button"],
+html[data-theme="dark"] .submit-row input,
+html[data-theme="dark"] a.button {
+    background-color: #174D38 !important;
+    color: #FFFFFF !important;
+    border-color: #174D38 !important;
+}
+
+/* Campos pretos */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
     background-color: #000000 !important;
     color: #FFFFFF !important;
     border-color: #333333 !important;
 }
 
-/* Campos no modo escuro */
+/* Links e textos */
 
-html[data-theme="dark"] input,
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] select {
-    background-color: #111111 !important;
-    color: #FFFFFF !important;
-    border-color: #444444 !important;
+html[data-theme="dark"] a {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] a:hover {
+    color: #E8D9BD;
 }
