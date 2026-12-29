@@ -1,5 +1,5 @@
 
-/* CONECTA CULTURA - DJANGO ADMIN */
+/* Identidade visual Conecta Cultura */
 
 :root {
     --verde: #174D38;
@@ -8,7 +8,7 @@
     --bege: #E8D9BD;
     --fundo: #F8F7F3;
     --branco: #FFFFFF;
-    --roxo: #3C009D;
+    --roxo: #3c009d;
     --vermelho: #B83232;
 }
 
@@ -20,44 +20,52 @@
     --secondary: #123B2D;
     --accent: #E8D9BD;
     --primary-fg: #FFFFFF;
+
     --body-fg: #174D38;
     --body-bg: #F8F7F3;
+
     --header-color: #FFFFFF;
-    --header-branding-color: #3C009D;
+    --header-branding-color: #3c009d;
     --header-bg: #174D38;
     --header-link-color: #FFFFFF;
-    --breadcrumbs-fg: #174D38;
-    --breadcrumbs-link-fg: #174D38;
-    --breadcrumbs-bg: #E8D9BD;
+
+    --breadcrumbs-fg: #FFFFFF;
+    --breadcrumbs-link-fg: #E8D9BD;
+    --breadcrumbs-bg: #174D38;
+
     --link-fg: #174D38;
-    --link-hover-color: #3C009D;
+    --link-hover-color: #3c009d;
     --link-selected-fg: #123B2D;
+
     --hairline-color: #DDD5C7;
     --border-color: #DDD5C7;
     --darkened-bg: #EFE8DA;
     --selected-bg: #E8D9BD;
     --selected-row: #EFE8DA;
+
     --close-button-bg: #174D38;
     --close-button-hover-bg: #123B2D;
+
     --button-bg: #174D38;
     --button-hover-bg: #123B2D;
     --default-button-bg: #123B2D;
     --default-button-hover-bg: #174D38;
+
     --delete-button-bg: #B83232;
     --delete-button-hover-bg: #912525;
 }
 
 /* Fundo geral */
 body {
-    background: var(--fundo);
-    color: var(--verde-escuro);
+    background: var(--fundo) !important;
+    color: var(--verde-escuro) !important;
     font-family: Arial, sans-serif;
 }
 
-/* Barra superior */
+/* Cabeçalho superior */
 #header {
     background: var(--verde) !important;
-    color: var(--branco);
+    color: var(--branco) !important;
     padding: 15px 25px;
 }
 
@@ -68,27 +76,16 @@ body {
 #branding h1 a:visited,
 #branding h1 a:hover {
     color: #3c009d !important;
-    font-size: 23px;
-    font-weight: bold;
-    text-decoration: none;
-    text-shadow: none;
-    font-style: normal;
+    font-size: 23px !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    font-style: normal !important;
 }
 
-/* Barra de navegação */
-div.breadcrumbs {
-    background: #174D38 !important;
-    color: #FFFFFF !important;
-    padding: 12px 25px;
-}
-
-div.breadcrumbs a {
-    color: #E8D9BD !important;
-}
-
-/* Usuário e opções superiores */
+/* Informações do usuário */
 #user-tools {
-    color: var(--bege);
+    color: var(--bege) !important;
 }
 
 #user-tools a {
@@ -96,14 +93,42 @@ div.breadcrumbs a {
 }
 
 /* Barra de navegação */
-div.breadcrumbs {
-    background: var(--bege) !important;
-    color: var(--verde-escuro) !important;
+.breadcrumbs,
+div.breadcrumbs,
+#breadcrumbs,
+#content .breadcrumbs,
+#container .breadcrumbs {
+    background: #174D38 !important;
+    background-color: #174D38 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
     padding: 12px 25px;
 }
 
-div.breadcrumbs a {
-    color: var(--verde) !important;
+.breadcrumbs a,
+div.breadcrumbs a,
+#breadcrumbs a,
+#content .breadcrumbs a {
+    color: #E8D9BD !important;
+}
+
+/* Ícone do sol e seletor de tema */
+.theme-toggle,
+#theme-toggle,
+button.theme-toggle,
+#header .theme-toggle {
+    color: #174D38 !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
+.theme-toggle svg,
+#theme-toggle svg,
+button.theme-toggle svg,
+#header .theme-toggle svg {
+    color: #174D38 !important;
+    fill: currentColor !important;
+    stroke: currentColor !important;
 }
 
 /* Títulos dos módulos */
@@ -118,7 +143,7 @@ div.breadcrumbs a {
 .module {
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid #e5dfd2;
+    border: 1px solid #E5DFD2;
 }
 
 #content-main {
@@ -127,8 +152,8 @@ div.breadcrumbs a {
 
 /* Tabelas */
 table thead th {
-    background: #EFE8DA;
-    color: var(--verde-escuro);
+    background: #EFE8DA !important;
+    color: var(--verde-escuro) !important;
 }
 
 /* Links */
@@ -157,14 +182,17 @@ a.button {
 .button:hover,
 input[type="submit"]:hover,
 input[type="button"]:hover,
-.submit-row input:hover {
+.submit-row input:hover,
+a.button:hover {
     background: var(--verde-escuro) !important;
+    color: var(--branco) !important;
 }
 
 /* Botão principal */
 .button.default,
 input[type="submit"].default {
     background: var(--verde-escuro) !important;
+    color: var(--branco) !important;
 }
 
 /* Botões de exclusão */
@@ -185,8 +213,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: var(--verde);
-    outline-color: var(--verde);
+    border-color: var(--verde) !important;
+    outline-color: var(--verde) !important;
 }
 
 /* Mensagens */
@@ -201,7 +229,7 @@ textarea:focus {
 }
 
 #changelist-filter h3 {
-    color: var(--verde-escuro);
+    color: var(--verde-escuro) !important;
 }
 
 /* Elementos selecionados */
@@ -212,15 +240,5 @@ tr.selected {
 
 /* Rodapé */
 #footer {
-    color: #777;
-}
-
-/* Seletor de tema */
-.theme-toggle {
-    color: var(--bege) !important;
-}
-
-.theme-toggle svg {
-    color: var(--bege) !important;
-    fill: currentColor;
+    color: #777777;
 }
