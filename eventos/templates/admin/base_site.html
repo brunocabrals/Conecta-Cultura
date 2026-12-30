@@ -1,8 +1,12 @@
-
 {% extends "admin/base.html" %}
 {% load static %}
 
 {% block title %}Conecta Cultura | Administração{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="icon" type="image/png" href="{% static 'eventos/img/favicon.png' %}">
+{% endblock %}
 
 {% block extrastyle %}
     {{ block.super }}
